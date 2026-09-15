@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA Playground - Interactive Data Structures & Algorithms</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #0f172a;
+    --bg2: #1e293b;
+    --bg3: #0b1120;
+    --accent: #38bdf8;
+    --accent2: #818cf8;
+    --green: #34d399;
+    --orange: #fb923c;
+    --pink: #f472b6;
+    --purple: #a78bfa;
+    --red: #f87171;
+    --yellow: #fbbf24;
+    --teal: #2dd4bf;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --heading: #f1f5f9;
+    --border: #334155;
+    --soft: rgba(56,189,248,0.1);
+    --fun-gradient: linear-gradient(135deg, #38bdf8, #818cf8, #f472b6, #fb923c, #34d399);
+}
+[data-theme="light"] {
+    --bg: #faf5ff; --bg2: #fff; --bg3: #f0e7ff;
+    --accent: #7c3aed; --accent2: #2563eb;
+    --green: #059669; --orange: #d97706; --pink: #db2777;
+    --purple: #7c3aed; --red: #dc2626; --yellow: #b45309; --teal: #0d9488;
+    --text: #334155; --muted: #64748b; --heading: #0f172a;
+    --border: #d8b4fe; --soft: rgba(124,58,237,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Fredoka','Segoe UI',sans-serif;background:var(--bg);color:var(--text);height:100vh;overflow:hidden;display:flex;flex-direction:column}
+
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle at 2px 2px,var(--border) 1px,transparent 0);background-size:40px 40px;opacity:.3;pointer-events:none;z-index:0;animation:bgDrift 20s linear infinite}
+@keyframes bgDrift{0%{transform:translate(0,0)}100%{transform:translate(40px,40px)}}
+
+/* HEADER */
+.header{background:var(--bg2);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;position:relative;z-index:10;backdrop-filter:blur(10px)}
+.logo{font-size:20px;font-weight:700;background:var(--fun-gradient);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:logoShift 4s ease infinite}
+@keyframes logoShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.header-r{display:flex;gap:8px;align-items:center}
+.cat-tabs{display:flex;background:var(--bg3);border-radius:12px;overflow:hidden;border:1px solid var(--border);flex-wrap:wrap}
+.cat-tab{padding:8px 16px;font-size:12px;font-weight:600;cursor:pointer;color:var(--muted);border:none;background:none;font-family:inherit;transition:all .3s cubic-bezier(.34,1.56,.64,1);white-space:nowrap}
+.cat-tab:hover{color:var(--text);transform:scale(1.05)}
+.cat-tab.active{background:var(--fun-gradient);background-size:200% 200%;animation:logoShift 3s ease infinite;color:#fff}
+.icon-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--border);background:none;color:var(--text);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .3s cubic-bezier(.34,1.56,.64,1);font-family:inherit}
+.icon-btn:hover{border-color:var(--accent);transform:scale(1.15) rotate(15deg);box-shadow:0 0 20px rgba(56,189,248,0.3)}
+
+/* LAYOUT */
+.app{display:flex;flex:1;overflow:hidden;position:relative;z-index:1}
+
+/* SIDEBAR */
+.sidebar{width:300px;background:var(--bg2);border-right:1px solid var(--border);overflow-y:auto;flex-shrink:0;padding:16px;backdrop-filter:blur(10px)}
+.sidebar::-webkit-scrollbar{width:6px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.sidebar::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+
+.ctrl-group{margin-bottom:16px;animation:slideUp .4s ease backwards}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.ctrl-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.ctrl-label::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.3)}}
+
+.ctrl-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.pill{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;border:1.5px solid var(--border);background:none;color:var(--text);cursor:pointer;transition:all .25s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;font-family:inherit}
+.pill:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px) scale(1.05);box-shadow:0 4px 12px rgba(56,189,248,0.15)}
+.pill.active{background:var(--soft);border-color:var(--accent);color:var(--accent);box-shadow:0 2px 8px rgba(56,189,248,0.2)}
+
+.slider-row{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.slider-row label{font-size:12px;color:var(--muted);min-width:55px;font-weight:500}
+.slider-row input[type=range]{flex:1;accent-color:var(--accent);height:4px;cursor:pointer}
+.slider-row .val{font-size:12px;font-weight:700;color:var(--accent);min-width:35px;text-align:right}
+
+.action-btn{width:100%;padding:10px;border-radius:14px;border:1.5px solid var(--border);background:none;color:var(--text);font-size:14px;font-weight:600;cursor:pointer;transition:all .3s cubic-bezier(.34,1.56,.64,1);font-family:inherit;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:8px}
+.action-btn:hover{transform:scale(1.02);box-shadow:0 4px 16px rgba(56,189,248,0.15)}
+.action-btn:active{transform:scale(0.98)}
+.action-btn.primary{border-color:var(--green);color:var(--green);background:rgba(52,211,153,0.1)}
+.action-btn.primary:hover{background:rgba(52,211,153,0.2);box-shadow:0 4px 16px rgba(52,211,153,0.2)}
+.action-btn.danger{border-color:var(--red);color:var(--red);background:rgba(248,113,113,0.1)}
+.action-btn.accent{border-color:var(--accent);color:var(--accent);background:rgba(56,189,248,0.1)}
+.action-btn.purple{border-color:var(--purple);color:var(--purple);background:rgba(167,139,250,0.1)}
+.action-btn.orange{border-color:var(--orange);color:var(--orange);background:rgba(251,146,60,0.1)}
+
+.input-row{display:flex;gap:6px;margin-bottom:8px}
+.num-input{flex:1;padding:8px 12px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg3);color:var(--text);font-size:13px;outline:none;font-family:inherit;text-align:center}
+.num-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(56,189,248,0.15)}
+
+/* STATS BAR */
+.stats-bar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.stat-card{flex:1;min-width:80px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:8px 12px;text-align:center}
+.stat-val{font-size:20px;font-weight:700;color:var(--accent);line-height:1.2}
+.stat-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+
+/* INFO BOX */
+.info-box{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px}
+.info-box .info-title{font-size:13px;font-weight:700;color:var(--heading);margin-bottom:4px}
+.info-box .info-text{font-size:12px;color:var(--muted);line-height:1.5}
+.info-box .complexity{display:flex;gap:12px;margin-top:6px}
+.info-box .complexity span{font-size:11px;font-weight:600;padding:3px 10px;border-radius:8px;background:var(--soft);color:var(--accent)}
+
+/* MAIN AREA */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.viz-area{flex:1;display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto;position:relative}
+
+/* PLAYBACK CONTROLS */
+.playback{display:flex;gap:8px;align-items:center;justify-content:center;padding:8px 16px;background:var(--bg2);border-top:1px solid var(--border)}
+.play-btn{width:44px;height:44px;border-radius:50%;border:2px solid var(--green);background:rgba(52,211,153,0.1);color:var(--green);font-size:18px;cursor:pointer;transition:all .3s cubic-bezier(.34,1.56,.64,1);font-family:inherit;display:flex;align-items:center;justify-content:center}
+.play-btn:hover{transform:scale(1.1);box-shadow:0 0 20px rgba(52,211,153,0.3)}
+.play-btn.active{border-color:var(--orange);color:var(--orange);background:rgba(251,146,60,0.1)}
+.step-btn{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--border);background:none;color:var(--text);font-size:14px;cursor:pointer;transition:all .2s;font-family:inherit;display:flex;align-items:center;justify-content:center}
+.step-btn:hover{border-color:var(--accent);color:var(--accent)}
+.speed-control{display:flex;align-items:center;gap:6px;margin-left:16px}
+.speed-control label{font-size:11px;color:var(--muted);font-weight:600}
+.speed-control input{width:80px;accent-color:var(--accent)}
+.speed-control .val{font-size:11px;color:var(--accent);font-weight:700;min-width:30px}
+
+/* LOG */
+.log-panel{background:var(--bg2);border-top:1px solid var(--border);max-height:120px;overflow-y:auto;padding:8px 16px;font-size:12px;font-family:'SF Mono','Fira Code',monospace;color:var(--muted);transition:max-height .3s}
+.log-panel.collapsed{max-height:32px;overflow:hidden}
+.log-header{display:flex;justify-content:space-between;align-items:center;cursor:pointer;margin-bottom:4px}
+.log-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-family:'Fredoka',sans-serif}
+.log-entry{padding:2px 0;border-bottom:1px solid rgba(51,65,85,0.3)}
+.log-entry .log-step{color:var(--accent);font-weight:700}
+.log-entry .log-action{color:var(--green)}
+.log-entry .log-compare{color:var(--yellow)}
+.log-entry .log-swap{color:var(--pink)}
+
+/* ========== SORTING VIZ ========== */
+.sort-container{display:flex;align-items:flex-end;gap:3px;height:100%;max-height:400px;padding:20px}
+.sort-bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:all .3s cubic-bezier(.34,1.56,.64,1);position:relative;border-radius:8px 8px 4px 4px;min-width:20px}
+.sort-bar .bar-val{font-size:10px;font-weight:700;color:var(--heading);margin-bottom:4px;opacity:.8}
+.sort-bar .bar-fill{width:100%;border-radius:8px 8px 4px 4px;transition:all .3s cubic-bezier(.34,1.56,.64,1)}
+.sort-bar.comparing .bar-fill{box-shadow:0 0 20px var(--yellow);transform:scaleX(1.1)}
+.sort-bar.swapping .bar-fill{box-shadow:0 0 20px var(--pink);transform:scaleY(1.05)}
+.sort-bar.sorted .bar-fill{box-shadow:0 0 12px var(--green)}
+.sort-bar.pivot .bar-fill{box-shadow:0 0 20px var(--purple)}
+.sort-bar.active .bar-fill{box-shadow:0 0 16px var(--accent)}
+
+/* ========== STACK/QUEUE VIZ ========== */
+.ds-container{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:500px}
+.ds-visual{position:relative;width:100%}
+.ds-block{padding:14px 24px;border-radius:12px;font-size:16px;font-weight:700;color:#fff;text-align:center;margin-bottom:6px;transition:all .4s cubic-bezier(.34,1.56,.64,1);box-shadow:0 4px 12px rgba(0,0,0,0.2);position:relative;display:flex;align-items:center;justify-content:center;gap:8px}
+.ds-block.entering{animation:blockEnter .5s cubic-bezier(.34,1.56,.64,1)}
+.ds-block.removing{animation:blockRemove .4s ease forwards}
+.ds-block.highlight{box-shadow:0 0 24px rgba(56,189,248,0.5);transform:scale(1.05)}
+.ds-block .block-idx{position:absolute;left:-30px;font-size:10px;color:var(--muted);font-weight:600}
+.ds-block .block-emoji{font-size:20px}
+@keyframes blockEnter{0%{transform:translateX(-60px) scale(0);opacity:0}100%{transform:translateX(0) scale(1);opacity:1}}
+@keyframes blockRemove{0%{transform:translateX(0) scale(1);opacity:1}100%{transform:translateX(60px) scale(0);opacity:0}}
+
+.ds-pointer{font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1px;padding:4px 12px;border:1.5px dashed var(--accent);border-radius:8px;margin:4px 0}
+.queue-container{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;min-height:80px}
+.queue-container .ds-block{margin-bottom:0;min-width:60px}
+.queue-arrows{display:flex;justify-content:space-between;width:100%;padding:0 20px;margin-top:8px}
+.queue-arrow{font-size:12px;font-weight:700;color:var(--accent);display:flex;flex-direction:column;align-items:center;gap:2px}
+
+/* ========== LINKED LIST VIZ ========== */
+.ll-container{display:flex;align-items:center;gap:0;flex-wrap:wrap;justify-content:center;padding:20px}
+.ll-node{display:flex;align-items:center;animation:nodeEnter .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes nodeEnter{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+.ll-node-box{width:70px;height:60px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,0.2);transition:all .3s cubic-bezier(.34,1.56,.64,1);cursor:pointer;position:relative}
+.ll-node-box:hover{transform:scale(1.08)}
+.ll-node-box.highlight{box-shadow:0 0 24px rgba(56,189,248,0.5);transform:scale(1.1)}
+.ll-node-box.found{box-shadow:0 0 24px rgba(52,211,153,0.5)}
+.ll-node-box .node-val{font-size:18px}
+.ll-node-box .node-label{font-size:8px;text-transform:uppercase;letter-spacing:.5px;opacity:.7;position:absolute;top:-16px;white-space:nowrap}
+.ll-arrow{font-size:20px;color:var(--accent);margin:0 4px;font-weight:700;animation:arrowPulse 1.5s ease infinite}
+@keyframes arrowPulse{0%,100%{opacity:.5}50%{opacity:1}}
+.ll-null{font-size:12px;font-weight:700;color:var(--red);padding:8px 12px;border:1.5px dashed var(--red);border-radius:8px}
+
+/* ========== BST VIZ ========== */
+.bst-canvas{width:100%;height:100%}
+
+/* ========== GRAPH VIZ ========== */
+.graph-canvas{width:100%;height:100%;cursor:grab}
+.graph-canvas:active{cursor:grabbing}
+
+/* TOAST */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--bg2);border:1.5px solid var(--green);color:var(--green);padding:12px 24px;border-radius:16px;font-size:14px;font-weight:600;z-index:999;opacity:0;transform:translateY(20px) scale(0.9);transition:all .4s cubic-bezier(.34,1.56,.64,1);pointer-events:none;box-shadow:0 8px 24px rgba(52,211,153,0.2);font-family:inherit}
+.toast.show{opacity:1;transform:translateY(0) scale(1)}
+
+/* CONFETTI */
+.confetti{position:fixed;pointer-events:none;z-index:1000}
+.confetti-piece{position:absolute;width:8px;height:8px;border-radius:2px;animation:confettiFall 1.5s ease-out forwards}
+@keyframes confettiFall{0%{transform:translateY(0) rotate(0) scale(1);opacity:1}100%{transform:translateY(200px) rotate(720deg) scale(0);opacity:0}}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;color:var(--muted);padding:40px}
+.empty-state .empty-emoji{font-size:48px;margin-bottom:12px}
+.empty-state .empty-text{font-size:16px;font-weight:600}
+.empty-state .empty-hint{font-size:13px;margin-top:6px}
+
+@media(max-width:768px){
+    .sidebar{width:100%;max-height:40vh;border-right:none;border-bottom:1px solid var(--border)}
+    .app{flex-direction:column}
+    .cat-tabs{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">DSA Playground</div>
+    <div class="header-r">
+        <div class="cat-tabs" id="catTabs"></div>
+        <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">&#127769;</button>
+    </div>
+</header>
+
+<div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+        <div class="viz-area" id="vizArea"></div>
+        <div class="playback" id="playback" style="display:none">
+            <button class="step-btn" onclick="stepBack()" title="Reset">&#9198;</button>
+            <button class="step-btn" onclick="stepOnce()" title="Step">&#9197;</button>
+            <button class="play-btn" id="playBtn" onclick="togglePlay()" title="Play/Pause">&#9654;</button>
+            <div class="speed-control">
+                <label>Speed</label>
+                <input type="range" min="1" max="10" value="5" id="speedSlider" oninput="updateSpeed()">
+                <span class="val" id="speedVal">5x</span>
+            </div>
+        </div>
+        <div class="log-panel" id="logPanel">
+            <div class="log-header" onclick="document.getElementById('logPanel').classList.toggle('collapsed')">
+                <span class="log-title">Step Log</span>
+                <span style="font-size:10px;color:var(--muted)">click to toggle</span>
+            </div>
+            <div id="logBody"></div>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============ GLOBALS ============
+var COLORS = ['#38bdf8','#818cf8','#34d399','#fb923c','#f472b6','#a78bfa','#f87171','#fbbf24','#2dd4bf','#e879f9'];
+var EMOJIS = ['&#127912;','&#9889;','&#127775;','&#127918;','&#128142;','&#127752;','&#128293;','&#128640;','&#129412;','&#127800;'];
+
+var categories = [
+    {id:'sorting', name:'Sorting', emoji:'&#128202;'},
+    {id:'stack', name:'Stack', emoji:'&#128230;'},
+    {id:'queue', name:'Queue', emoji:'&#128259;'},
+    {id:'linkedlist', name:'Linked List', emoji:'&#128279;'},
+    {id:'bst', name:'BST', emoji:'&#127794;'},
+    {id:'graph', name:'Graph', emoji:'&#128376;'}
+];
+var currentCat = 'sorting';
+var animTimer = null;
+var isPlaying = false;
+var speed = 5;
+var stepQueue = [];
+var stepIndex = 0;
+
+// ============ CATEGORY TABS ============
+function renderCatTabs() {
+    var h = '';
+    categories.forEach(function(c) {
+        h += '<button class="cat-tab' + (currentCat===c.id?' active':'') + '" onclick="switchCategory(\'' + c.id + '\')">' + c.emoji + ' ' + c.name + '</button>';
+    });
+    document.getElementById('catTabs').innerHTML = h;
+}
+
+function switchCategory(id) {
+    currentCat = id;
+    stopPlay();
+    stepQueue = [];
+    stepIndex = 0;
+    clearLog();
+    renderCatTabs();
+    renderSidebar();
+    renderViz();
+    updatePlaybackVisibility();
+    playSound(600, 0.06);
+}
+
+function updatePlaybackVisibility() {
+    document.getElementById('playback').style.display = (currentCat === 'sorting' || currentCat === 'bst' || currentCat === 'graph') ? 'flex' : 'none';
+}
+
+// ============ SORTING STATE ============
+var sortState = {
+    algo: 'bubble',
+    array: [],
+    size: 20,
+    states: [], // bar-class per element
+    comparisons: 0,
+    swaps: 0,
+    sorted: false
+};
+
+var SORT_ALGOS = {
+    bubble: {name:'Bubble Sort', best:'O(n)', avg:'O(n2)', worst:'O(n2)', space:'O(1)', desc:'Repeatedly swaps adjacent elements if they are in the wrong order.'},
+    selection: {name:'Selection Sort', best:'O(n2)', avg:'O(n2)', worst:'O(n2)', space:'O(1)', desc:'Finds the minimum element and places it at the beginning.'},
+    insertion: {name:'Insertion Sort', best:'O(n)', avg:'O(n2)', worst:'O(n2)', space:'O(1)', desc:'Builds sorted array one item at a time by inserting each element in its correct position.'},
+    merge: {name:'Merge Sort', best:'O(n log n)', avg:'O(n log n)', worst:'O(n log n)', space:'O(n)', desc:'Divides array in half, sorts each half, then merges them back together.'},
+    quick: {name:'Quick Sort', best:'O(n log n)', avg:'O(n log n)', worst:'O(n2)', space:'O(log n)', desc:'Picks a pivot element and partitions the array around it.'}
+};
+
+function generateArray() {
+    sortState.array = [];
+    sortState.states = [];
+    for (var i = 0; i < sortState.size; i++) {
+        sortState.array.push(Math.floor(Math.random() * 90) + 10);
+        sortState.states.push('');
+    }
+    sortState.comparisons = 0;
+    sortState.swaps = 0;
+    sortState.sorted = false;
+    stepQueue = [];
+    stepIndex = 0;
+    stopPlay();
+    clearLog();
+}
+
+// Generate sort steps (non-destructive, records all steps)
+function generateSortSteps() {
+    var arr = sortState.array.slice();
+    stepQueue = [];
+    stepIndex = 0;
+
+    if (sortState.algo === 'bubble') bubbleSortSteps(arr);
+    else if (sortState.algo === 'selection') selectionSortSteps(arr);
+    else if (sortState.algo === 'insertion') insertionSortSteps(arr);
+    else if (sortState.algo === 'merge') mergeSortSteps(arr, 0, arr.length - 1);
+    else if (sortState.algo === 'quick') quickSortSteps(arr, 0, arr.length - 1);
+
+    stepQueue.push({type:'done', array:arr.slice()});
+}
+
+function bubbleSortSteps(arr) {
+    var n = arr.length;
+    for (var i = 0; i < n-1; i++) {
+        for (var j = 0; j < n-i-1; j++) {
+            stepQueue.push({type:'compare', indices:[j, j+1], array:arr.slice()});
+            if (arr[j] > arr[j+1]) {
+                var tmp = arr[j]; arr[j] = arr[j+1]; arr[j+1] = tmp;
+                stepQueue.push({type:'swap', indices:[j, j+1], array:arr.slice()});
+            }
+        }
+        stepQueue.push({type:'sorted', index:n-i-1, array:arr.slice()});
+    }
+    stepQueue.push({type:'sorted', index:0, array:arr.slice()});
+}
+
+function selectionSortSteps(arr) {
+    var n = arr.length;
+    for (var i = 0; i < n-1; i++) {
+        var minIdx = i;
+        for (var j = i+1; j < n; j++) {
+            stepQueue.push({type:'compare', indices:[minIdx, j], array:arr.slice()});
+            if (arr[j] < arr[minIdx]) minIdx = j;
+        }
+        if (minIdx !== i) {
+            var tmp = arr[i]; arr[i] = arr[minIdx]; arr[minIdx] = tmp;
+            stepQueue.push({type:'swap', indices:[i, minIdx], array:arr.slice()});
+        }
+        stepQueue.push({type:'sorted', index:i, array:arr.slice()});
+    }
+    stepQueue.push({type:'sorted', index:n-1, array:arr.slice()});
+}
+
+function insertionSortSteps(arr) {
+    var n = arr.length;
+    for (var i = 1; i < n; i++) {
+        var key = arr[i];
+        var j = i - 1;
+        stepQueue.push({type:'active', index:i, array:arr.slice()});
+        while (j >= 0 && arr[j] > key) {
+            stepQueue.push({type:'compare', indices:[j, j+1], array:arr.slice()});
+            arr[j+1] = arr[j];
+            stepQueue.push({type:'swap', indices:[j, j+1], array:arr.slice()});
+            j--;
+        }
+        arr[j+1] = key;
+        stepQueue.push({type:'insert', index:j+1, array:arr.slice()});
+    }
+}
+
+function mergeSortSteps(arr, l, r) {
+    if (l >= r) return;
+    var m = Math.floor((l+r)/2);
+    mergeSortSteps(arr, l, m);
+    mergeSortSteps(arr, m+1, r);
+    mergeSteps(arr, l, m, r);
+}
+
+function mergeSteps(arr, l, m, r) {
+    var left = arr.slice(l, m+1);
+    var right = arr.slice(m+1, r+1);
+    var i=0, j=0, k=l;
+    while (i < left.length && j < right.length) {
+        stepQueue.push({type:'compare', indices:[l+i, m+1+j], array:arr.slice()});
+        if (left[i] <= right[j]) { arr[k] = left[i]; i++; }
+        else { arr[k] = right[j]; j++; }
+        stepQueue.push({type:'swap', indices:[k], array:arr.slice()});
+        k++;
+    }
+    while (i < left.length) { arr[k] = left[i]; stepQueue.push({type:'swap', indices:[k], array:arr.slice()}); i++; k++; }
+    while (j < right.length) { arr[k] = right[j]; stepQueue.push({type:'swap', indices:[k], array:arr.slice()}); j++; k++; }
+}
+
+function quickSortSteps(arr, lo, hi) {
+    if (lo >= hi) return;
+    var pivotIdx = partitionSteps(arr, lo, hi);
+    quickSortSteps(arr, lo, pivotIdx - 1);
+    quickSortSteps(arr, pivotIdx + 1, hi);
+}
+
+function partitionSteps(arr, lo, hi) {
+    var pivot = arr[hi];
+    stepQueue.push({type:'pivot', index:hi, array:arr.slice()});
+    var i = lo - 1;
+    for (var j = lo; j < hi; j++) {
+        stepQueue.push({type:'compare', indices:[j, hi], array:arr.slice()});
+        if (arr[j] < pivot) {
+            i++;
+            var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+            stepQueue.push({type:'swap', indices:[i, j], array:arr.slice()});
+        }
+    }
+    var tmp2 = arr[i+1]; arr[i+1] = arr[hi]; arr[hi] = tmp2;
+    stepQueue.push({type:'swap', indices:[i+1, hi], array:arr.slice()});
+    stepQueue.push({type:'sorted', index:i+1, array:arr.slice()});
+    return i + 1;
+}
+
+// ============ STACK STATE ============
+var stackState = {
+    items: [],
+    maxSize: 8
+};
+
+// ============ QUEUE STATE ============
+var queueState = {
+    items: [],
+    maxSize: 10
+};
+
+// ============ LINKED LIST STATE ============
+var llState = {
+    nodes: [],
+    highlightIdx: -1,
+    foundIdx: -1
+};
+
+// ============ BST STATE ============
+var bstState = {
+    root: null,
+    highlightPath: [],
+    foundNode: null
+};
+
+function BSTNode(val) {
+    this.val = val;
+    this.left = null;
+    this.right = null;
+}
+
+function bstInsert(node, val) {
+    bstState.highlightPath = [];
+    return bstInsertHelper(node, val);
+}
+function bstInsertHelper(node, val) {
+    if (!node) return new BSTNode(val);
+    bstState.highlightPath.push(node.val);
+    if (val < node.val) node.left = bstInsertHelper(node.left, val);
+    else if (val > node.val) node.right = bstInsertHelper(node.right, val);
+    return node;
+}
+
+function bstSearch(node, val) {
+    bstState.highlightPath = [];
+    bstState.foundNode = null;
+    bstSearchHelper(node, val);
+}
+function bstSearchHelper(node, val) {
+    if (!node) return;
+    bstState.highlightPath.push(node.val);
+    if (val === node.val) { bstState.foundNode = node; return; }
+    if (val < node.val) bstSearchHelper(node.left, val);
+    else bstSearchHelper(node.right, val);
+}
+
+function bstTraversal(node, type) {
+    var result = [];
+    if (type === 'inorder') bstInorder(node, result);
+    else if (type === 'preorder') bstPreorder(node, result);
+    else if (type === 'postorder') bstPostorder(node, result);
+    return result;
+}
+function bstInorder(n, r) { if (!n) return; bstInorder(n.left, r); r.push(n.val); bstInorder(n.right, r); }
+function bstPreorder(n, r) { if (!n) return; r.push(n.val); bstPreorder(n.left, r); bstPreorder(n.right, r); }
+function bstPostorder(n, r) { if (!n) return; bstPostorder(n.left, r); bstPostorder(n.right, r); r.push(n.val); }
+
+function bstDelete(node, val) {
+    if (!node) return null;
+    if (val < node.val) node.left = bstDelete(node.left, val);
+    else if (val > node.val) node.right = bstDelete(node.right, val);
+    else {
+        if (!node.left) return node.right;
+        if (!node.right) return node.left;
+        var succ = node.right;
+        while (succ.left) succ = succ.left;
+        node.val = succ.val;
+        node.right = bstDelete(node.right, succ.val);
+    }
+    return node;
+}
+
+// ============ GRAPH STATE ============
+var graphState = {
+    nodes: [],
+    edges: [],
+    visited: [],
+    queue: [],
+    current: -1,
+    algo: 'bfs'
+};
+
+function generateGraph() {
+    graphState.nodes = [];
+    graphState.edges = [];
+    graphState.visited = [];
+    graphState.queue = [];
+    graphState.current = -1;
+    var count = 8;
+    var cx = 300, cy = 200, r = 140;
+    for (var i = 0; i < count; i++) {
+        var angle = (2 * Math.PI * i / count) - Math.PI/2;
+        graphState.nodes.push({
+            id: i,
+            x: cx + r * Math.cos(angle) + (Math.random()-0.5)*40,
+            y: cy + r * Math.sin(angle) + (Math.random()-0.5)*40,
+            label: String(i)
+        });
+    }
+    // Random edges
+    for (var i = 0; i < count; i++) {
+        var connections = Math.floor(Math.random()*2) + 1;
+        for (var c = 0; c < connections; c++) {
+            var j = (i + Math.floor(Math.random()*(count-1)) + 1) % count;
+            if (!graphState.edges.some(function(e){return (e[0]===i&&e[1]===j)||(e[0]===j&&e[1]===i)})) {
+                graphState.edges.push([i, j]);
+            }
+        }
+    }
+    // Make sure it's connected
+    for (var i = 1; i < count; i++) {
+        if (!graphState.edges.some(function(e){return e[0]===i||e[1]===i})) {
+            graphState.edges.push([0, i]);
+        }
+    }
+}
+
+function generateGraphSteps() {
+    stepQueue = [];
+    stepIndex = 0;
+    var adj = {};
+    graphState.nodes.forEach(function(n) { adj[n.id] = []; });
+    graphState.edges.forEach(function(e) {
+        adj[e[0]].push(e[1]);
+        adj[e[1]].push(e[0]);
+    });
+
+    if (graphState.algo === 'bfs') bfsSteps(adj, 0);
+    else dfsSteps(adj, 0);
+    stepQueue.push({type:'done'});
+}
+
+function bfsSteps(adj, start) {
+    var visited = {};
+    var queue = [start];
+    visited[start] = true;
+    stepQueue.push({type:'visit', node:start, visited:Object.keys(visited).map(Number), queue:queue.slice()});
+    while (queue.length) {
+        var node = queue.shift();
+        stepQueue.push({type:'process', node:node, visited:Object.keys(visited).map(Number), queue:queue.slice()});
+        adj[node].sort().forEach(function(nb) {
+            if (!visited[nb]) {
+                visited[nb] = true;
+                queue.push(nb);
+                stepQueue.push({type:'visit', node:nb, visited:Object.keys(visited).map(Number), queue:queue.slice()});
+            }
+        });
+    }
+}
+
+function dfsSteps(adj, start) {
+    var visited = {};
+    var stack = [start];
+    while (stack.length) {
+        var node = stack.pop();
+        if (visited[node]) continue;
+        visited[node] = true;
+        stepQueue.push({type:'process', node:node, visited:Object.keys(visited).map(Number), stack:stack.slice()});
+        adj[node].sort().reverse().forEach(function(nb) {
+            if (!visited[nb]) {
+                stack.push(nb);
+                stepQueue.push({type:'visit', node:nb, visited:Object.keys(visited).map(Number), stack:stack.slice()});
+            }
+        });
+    }
+}
+
+// ============ RENDER SIDEBAR ============
+function renderSidebar() {
+    var h = '';
+    if (currentCat === 'sorting') h = renderSortSidebar();
+    else if (currentCat === 'stack') h = renderStackSidebar();
+    else if (currentCat === 'queue') h = renderQueueSidebar();
+    else if (currentCat === 'linkedlist') h = renderLLSidebar();
+    else if (currentCat === 'bst') h = renderBSTSidebar();
+    else if (currentCat === 'graph') h = renderGraphSidebar();
+    document.getElementById('sidebar').innerHTML = h;
+}
+
+function renderSortSidebar() {
+    var algo = SORT_ALGOS[sortState.algo];
+    var h = '';
+    h += '<div class="ctrl-group"><div class="ctrl-label">Algorithm</div><div class="ctrl-row">';
+    Object.keys(SORT_ALGOS).forEach(function(k) {
+        h += '<button class="pill' + (sortState.algo===k?' active':'') + '" onclick="setSortAlgo(\'' + k + '\')">' + SORT_ALGOS[k].name.replace(' Sort','') + '</button>';
+    });
+    h += '</div></div>';
+
+    h += '<div class="info-box"><div class="info-title">' + algo.name + '</div>';
+    h += '<div class="info-text">' + algo.desc + '</div>';
+    h += '<div class="complexity"><span>Best: ' + algo.best + '</span><span>Avg: ' + algo.avg + '</span><span>Space: ' + algo.space + '</span></div></div>';
+
+    h += '<div class="stats-bar">';
+    h += '<div class="stat-card"><div class="stat-val" id="compCount">' + sortState.comparisons + '</div><div class="stat-label">Compares</div></div>';
+    h += '<div class="stat-card"><div class="stat-val" id="swapCount">' + sortState.swaps + '</div><div class="stat-label">Swaps</div></div>';
+    h += '<div class="stat-card"><div class="stat-val">' + sortState.size + '</div><div class="stat-label">Size</div></div>';
+    h += '</div>';
+
+    h += '<div class="ctrl-group"><div class="ctrl-label">Array Size</div>';
+    h += '<div class="slider-row"><input type="range" min="5" max="50" value="' + sortState.size + '" oninput="sortState.size=+this.value;generateArray();renderSidebar();renderViz()"><span class="val">' + sortState.size + '</span></div></div>';
+
+    h += '<button class="action-btn primary" onclick="startSort()">&#9654; Sort</button>';
+    h += '<button class="action-btn purple" onclick="generateArray();renderSidebar();renderViz()">&#127922; Shuffle</button>';
+    return h;
+}
+
+function renderStackSidebar() {
+    var h = '';
+    h += '<div class="info-box"><div class="info-title">&#128230; Stack (LIFO)</div>';
+    h += '<div class="info-text">Last In, First Out. Elements are added and removed from the top.</div>';
+    h += '<div class="complexity"><span>Push: O(1)</span><span>Pop: O(1)</span><span>Peek: O(1)</span></div></div>';
+
+    h += '<div class="stats-bar">';
+    h += '<div class="stat-card"><div class="stat-val">' + stackState.items.length + '</div><div class="stat-label">Size</div></div>';
+    h += '<div class="stat-card"><div class="stat-val">' + (stackState.items.length ? stackState.items[stackState.items.length-1].val : '-') + '</div><div class="stat-label">Top</div></div>';
+    h += '</div>';
+
+    h += '<div class="input-row"><input type="number" class="num-input" id="stackInput" placeholder="Value" onkeydown="if(event.key===\'Enter\')pushStack()"></div>';
+    h += '<button class="action-btn primary" onclick="pushStack()">&#11014; Push</button>';
+    h += '<button class="action-btn danger" onclick="popStack()">&#11015; Pop</button>';
+    h += '<button class="action-btn accent" onclick="peekStack()">&#128065; Peek</button>';
+    h += '<button class="action-btn purple" onclick="clearStack()">&#128465; Clear</button>';
+    return h;
+}
+
+function renderQueueSidebar() {
+    var h = '';
+    h += '<div class="info-box"><div class="info-title">&#128259; Queue (FIFO)</div>';
+    h += '<div class="info-text">First In, First Out. Elements are added at the rear and removed from the front.</div>';
+    h += '<div class="complexity"><span>Enqueue: O(1)</span><span>Dequeue: O(1)</span></div></div>';
+
+    h += '<div class="stats-bar">';
+    h += '<div class="stat-card"><div class="stat-val">' + queueState.items.length + '</div><div class="stat-label">Size</div></div>';
+    h += '<div class="stat-card"><div class="stat-val">' + (queueState.items.length ? queueState.items[0].val : '-') + '</div><div class="stat-label">Front</div></div>';
+    h += '<div class="stat-card"><div class="stat-val">' + (queueState.items.length ? queueState.items[queueState.items.length-1].val : '-') + '</div><div class="stat-label">Rear</div></div>';
+    h += '</div>';
+
+    h += '<div class="input-row"><input type="number" class="num-input" id="queueInput" placeholder="Value" onkeydown="if(event.key===\'Enter\')enqueue()"></div>';
+    h += '<button class="action-btn primary" onclick="enqueue()">&#10145; Enqueue</button>';
+    h += '<button class="action-btn danger" onclick="dequeue()">&#11013; Dequeue</button>';
+    h += '<button class="action-btn accent" onclick="peekQueue()">&#128065; Peek</button>';
+    h += '<button class="action-btn purple" onclick="clearQueue()">&#128465; Clear</button>';
+    return h;
+}
+
+function renderLLSidebar() {
+    var h = '';
+    h += '<div class="info-box"><div class="info-title">&#128279; Singly Linked List</div>';
+    h += '<div class="info-text">A linear collection of nodes where each node points to the next.</div>';
+    h += '<div class="complexity"><span>Insert: O(1)*</span><span>Delete: O(n)</span><span>Search: O(n)</span></div></div>';
+
+    h += '<div class="stats-bar">';
+    h += '<div class="stat-card"><div class="stat-val">' + llState.nodes.length + '</div><div class="stat-label">Length</div></div>';
+    h += '<div class="stat-card"><div class="stat-val">' + (llState.nodes.length ? llState.nodes[0] : '-') + '</div><div class="stat-label">Head</div></div>';
+    h += '</div>';
+
+    h += '<div class="input-row"><input type="number" class="num-input" id="llInput" placeholder="Value" onkeydown="if(event.key===\'Enter\')llInsertHead()"></div>';
+    h += '<button class="action-btn primary" onclick="llInsertHead()">&#11014; Insert Head</button>';
+    h += '<button class="action-btn accent" onclick="llInsertTail()">&#11015; Insert Tail</button>';
+    h += '<button class="action-btn danger" onclick="llDeleteHead()">&#10060; Delete Head</button>';
+    h += '<button class="action-btn orange" onclick="llSearch()">&#128270; Search</button>';
+    h += '<button class="action-btn purple" onclick="llReverse()">&#128260; Reverse</button>';
+    h += '<button class="action-btn" onclick="llClear()">&#128465; Clear</button>';
+    return h;
+}
+
+function renderBSTSidebar() {
+    var count = bstCount(bstState.root);
+    var height = bstHeight(bstState.root);
+    var h = '';
+    h += '<div class="info-box"><div class="info-title">&#127794; Binary Search Tree</div>';
+    h += '<div class="info-text">A tree where left children are smaller and right children are larger than the parent.</div>';
+    h += '<div class="complexity"><span>Insert: O(h)</span><span>Search: O(h)</span><span>Delete: O(h)</span></div></div>';
+
+    h += '<div class="stats-bar">';
+    h += '<div class="stat-card"><div class="stat-val">' + count + '</div><div class="stat-label">Nodes</div></div>';
+    h += '<div class="stat-card"><div class="stat-val">' + height + '</div><div class="stat-label">Height</div></div>';
+    h += '</div>';
+
+    h += '<div class="input-row"><input type="number" class="num-input" id="bstInput" placeholder="Value" onkeydown="if(event.key===\'Enter\')bstInsertAction()"></div>';
+    h += '<button class="action-btn primary" onclick="bstInsertAction()">&#10133; Insert</button>';
+    h += '<button class="action-btn orange" onclick="bstSearchAction()">&#128270; Search</button>';
+    h += '<button class="action-btn danger" onclick="bstDeleteAction()">&#10060; Delete</button>';
+
+    h += '<div class="ctrl-group"><div class="ctrl-label">Traversal</div><div class="ctrl-row">';
+    ['inorder','preorder','postorder'].forEach(function(t) {
+        h += '<button class="pill" onclick="bstTraversalAction(\'' + t + '\')">' + t + '</button>';
+    });
+    h += '</div></div>';
+
+    h += '<button class="action-btn purple" onclick="bstRandomTree()">&#127922; Random Tree</button>';
+    h += '<button class="action-btn" onclick="bstClear()">&#128465; Clear</button>';
+    return h;
+}
+
+function renderGraphSidebar() {
+    var h = '';
+    h += '<div class="info-box"><div class="info-title">&#128376; Graph Traversal</div>';
+    h += '<div class="info-text">Explore all nodes in a graph using BFS (level-by-level) or DFS (deep-first).</div>';
+    h += '<div class="complexity"><span>BFS: O(V+E)</span><span>DFS: O(V+E)</span></div></div>';
+
+    h += '<div class="stats-bar">';
+    h += '<div class="stat-card"><div class="stat-val">' + graphState.nodes.length + '</div><div class="stat-label">Nodes</div></div>';
+    h += '<div class="stat-card"><div class="stat-val">' + graphState.edges.length + '</div><div class="stat-label">Edges</div></div>';
+    h += '</div>';
+
+    h += '<div class="ctrl-group"><div class="ctrl-label">Algorithm</div><div class="ctrl-row">';
+    h += '<button class="pill' + (graphState.algo==='bfs'?' active':'') + '" onclick="graphState.algo=\'bfs\';renderSidebar()">BFS</button>';
+    h += '<button class="pill' + (graphState.algo==='dfs'?' active':'') + '" onclick="graphState.algo=\'dfs\';renderSidebar()">DFS</button>';
+    h += '</div></div>';
+
+    h += '<button class="action-btn primary" onclick="startGraphTraversal()">&#9654; Traverse</button>';
+    h += '<button class="action-btn purple" onclick="generateGraph();renderSidebar();renderViz()">&#127922; New Graph</button>';
+    return h;
+}
+
+function bstCount(n) { return n ? 1 + bstCount(n.left) + bstCount(n.right) : 0; }
+function bstHeight(n) { return n ? 1 + Math.max(bstHeight(n.left), bstHeight(n.right)) : 0; }
+
+// ============ RENDER VIZ ============
+function renderViz() {
+    if (currentCat === 'sorting') renderSortViz();
+    else if (currentCat === 'stack') renderStackViz();
+    else if (currentCat === 'queue') renderQueueViz();
+    else if (currentCat === 'linkedlist') renderLLViz();
+    else if (currentCat === 'bst') renderBSTViz();
+    else if (currentCat === 'graph') renderGraphViz();
+}
+
+// ===== SORT VIZ =====
+function renderSortViz() {
+    var area = document.getElementById('vizArea');
+    var maxVal = Math.max.apply(null, sortState.array);
+    var barW = Math.max(12, Math.floor((area.clientWidth - 80) / sortState.array.length) - 3);
+    var maxH = area.clientHeight - 60;
+    var h = '<div class="sort-container">';
+    sortState.array.forEach(function(val, i) {
+        var barH = Math.floor((val / maxVal) * maxH);
+        var cls = sortState.states[i] || '';
+        var color = cls === 'comparing' ? 'var(--yellow)' : cls === 'swapping' ? 'var(--pink)' : cls === 'sorted' ? 'var(--green)' : cls === 'pivot' ? 'var(--purple)' : cls === 'active' ? 'var(--accent)' : COLORS[i % COLORS.length];
+        h += '<div class="sort-bar ' + cls + '" style="width:' + barW + 'px">';
+        h += '<div class="bar-val">' + val + '</div>';
+        h += '<div class="bar-fill" style="height:' + barH + 'px;background:' + color + '"></div>';
+        h += '</div>';
+    });
+    h += '</div>';
+    area.innerHTML = h;
+}
+
+// ===== STACK VIZ =====
+function renderStackViz() {
+    var area = document.getElementById('vizArea');
+    if (!stackState.items.length) {
+        area.innerHTML = '<div class="empty-state"><div class="empty-emoji">&#128230;</div><div class="empty-text">Stack is empty</div><div class="empty-hint">Push some values to get started!</div></div>';
+        return;
+    }
+    var h = '<div class="ds-container">';
+    h += '<div class="ds-pointer">&#11015; TOP</div>';
+    h += '<div class="ds-visual">';
+    for (var i = stackState.items.length - 1; i >= 0; i--) {
+        var item = stackState.items[i];
+        var cls = item.highlight ? ' highlight' : '';
+        h += '<div class="ds-block' + cls + '" style="background:' + item.color + '">';
+        h += '<span class="block-idx">[' + i + ']</span>';
+        h += '<span class="block-emoji">' + item.emoji + '</span> ' + item.val;
+        h += '</div>';
+    }
+    h += '</div>';
+    h += '<div class="ds-pointer" style="border-color:var(--muted);color:var(--muted)">BOTTOM</div>';
+    h += '</div>';
+    area.innerHTML = h;
+}
+
+// ===== QUEUE VIZ =====
+function renderQueueViz() {
+    var area = document.getElementById('vizArea');
+    if (!queueState.items.length) {
+        area.innerHTML = '<div class="empty-state"><div class="empty-emoji">&#128259;</div><div class="empty-text">Queue is empty</div><div class="empty-hint">Enqueue some values to get started!</div></div>';
+        return;
+    }
+    var h = '<div class="ds-container">';
+    h += '<div class="queue-container">';
+    queueState.items.forEach(function(item, i) {
+        var cls = item.highlight ? ' highlight' : '';
+        h += '<div class="ds-block' + cls + '" style="background:' + item.color + ';min-width:70px">';
+        h += '<span class="block-emoji">' + item.emoji + '</span> ' + item.val;
+        h += '</div>';
+        if (i < queueState.items.length - 1) h += '<span style="color:var(--accent);font-size:20px;font-weight:700">&#8594;</span>';
+    });
+    h += '</div>';
+    h += '<div class="queue-arrows">';
+    h += '<div class="queue-arrow"><span>&#11015;</span><span>FRONT</span></div>';
+    h += '<div class="queue-arrow"><span>&#11015;</span><span>REAR</span></div>';
+    h += '</div>';
+    h += '</div>';
+    area.innerHTML = h;
+}
+
+// ===== LINKED LIST VIZ =====
+function renderLLViz() {
+    var area = document.getElementById('vizArea');
+    if (!llState.nodes.length) {
+        area.innerHTML = '<div class="empty-state"><div class="empty-emoji">&#128279;</div><div class="empty-text">List is empty</div><div class="empty-hint">Insert nodes to build your list!</div></div>';
+        return;
+    }
+    var h = '<div class="ll-container">';
+    llState.nodes.forEach(function(val, i) {
+        var cls = '';
+        if (i === llState.highlightIdx) cls = ' highlight';
+        if (i === llState.foundIdx) cls = ' found';
+        h += '<div class="ll-node">';
+        h += '<div class="ll-node-box' + cls + '" style="background:' + COLORS[i % COLORS.length] + '">';
+        if (i === 0) h += '<span class="node-label">HEAD</span>';
+        if (i === llState.nodes.length - 1 && i > 0) h += '<span class="node-label">TAIL</span>';
+        h += '<span class="node-val">' + val + '</span>';
+        h += '</div>';
+        if (i < llState.nodes.length - 1) h += '<span class="ll-arrow">&#8594;</span>';
+        h += '</div>';
+    });
+    h += '<span class="ll-arrow">&#8594;</span>';
+    h += '<span class="ll-null">NULL</span>';
+    h += '</div>';
+    area.innerHTML = h;
+}
+
+// ===== BST VIZ =====
+function renderBSTViz() {
+    var area = document.getElementById('vizArea');
+    if (!bstState.root) {
+        area.innerHTML = '<div class="empty-state"><div class="empty-emoji">&#127794;</div><div class="empty-text">Tree is empty</div><div class="empty-hint">Insert values to grow your tree!</div></div>';
+        return;
+    }
+    var w = area.clientWidth || 600;
+    var h = area.clientHeight || 400;
+    var canvas = '<canvas class="bst-canvas" id="bstCanvas" width="' + w + '" height="' + h + '"></canvas>';
+    area.innerHTML = canvas;
+    drawBST();
+}
+
+function drawBST() {
+    var canvas = document.getElementById('bstCanvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    var treeH = bstHeight(bstState.root);
+    var nodeR = Math.max(16, Math.min(24, w / (Math.pow(2, treeH) + 1) / 2));
+
+    function draw(node, x, y, spread) {
+        if (!node) return;
+        var childY = y + 60;
+        // Draw edges
+        ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--border').trim();
+        ctx.lineWidth = 2;
+        if (node.left) {
+            ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - spread, childY); ctx.stroke();
+            draw(node.left, x - spread, childY, spread / 2);
+        }
+        if (node.right) {
+            ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + spread, childY); ctx.stroke();
+            draw(node.right, x + spread, childY, spread / 2);
+        }
+        // Draw node
+        var isHighlighted = bstState.highlightPath.indexOf(node.val) !== -1;
+        var isFound = bstState.foundNode && bstState.foundNode.val === node.val;
+        ctx.beginPath();
+        ctx.arc(x, y, nodeR, 0, 2 * Math.PI);
+        if (isFound) {
+            ctx.fillStyle = '#34d399';
+            ctx.shadowColor = '#34d399';
+            ctx.shadowBlur = 16;
+        } else if (isHighlighted) {
+            ctx.fillStyle = '#38bdf8';
+            ctx.shadowColor = '#38bdf8';
+            ctx.shadowBlur = 12;
+        } else {
+            ctx.fillStyle = '#818cf8';
+            ctx.shadowBlur = 0;
+        }
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold ' + (nodeR * 0.7) + 'px Fredoka';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(node.val, x, y);
+    }
+
+    var startSpread = Math.min(w / 4, 100 * Math.pow(1.5, treeH - 2));
+    draw(bstState.root, w / 2, 40 + nodeR, startSpread);
+}
+
+// ===== GRAPH VIZ =====
+function renderGraphViz() {
+    var area = document.getElementById('vizArea');
+    if (!graphState.nodes.length) {
+        area.innerHTML = '<div class="empty-state"><div class="empty-emoji">&#128376;</div><div class="empty-text">No graph yet</div></div>';
+        return;
+    }
+    var w = area.clientWidth || 600;
+    var h = area.clientHeight || 400;
+    area.innerHTML = '<canvas class="graph-canvas" id="graphCanvas" width="' + w + '" height="' + h + '"></canvas>';
+    drawGraph();
+}
+
+function drawGraph() {
+    var canvas = document.getElementById('graphCanvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    var scaleX = w / 600, scaleY = h / 400;
+
+    // Draw edges
+    graphState.edges.forEach(function(e) {
+        var a = graphState.nodes[e[0]], b = graphState.nodes[e[1]];
+        var bothVisited = graphState.visited.indexOf(e[0]) !== -1 && graphState.visited.indexOf(e[1]) !== -1;
+        ctx.beginPath();
+        ctx.moveTo(a.x * scaleX, a.y * scaleY);
+        ctx.lineTo(b.x * scaleX, b.y * scaleY);
+        ctx.strokeStyle = bothVisited ? '#34d399' : getComputedStyle(document.documentElement).getPropertyValue('--border').trim();
+        ctx.lineWidth = bothVisited ? 3 : 2;
+        ctx.stroke();
+    });
+
+    // Draw nodes
+    graphState.nodes.forEach(function(n) {
+        var isVisited = graphState.visited.indexOf(n.id) !== -1;
+        var isCurrent = graphState.current === n.id;
+        var x = n.x * scaleX, y = n.y * scaleY;
+
+        ctx.beginPath();
+        ctx.arc(x, y, 22, 0, 2 * Math.PI);
+        if (isCurrent) {
+            ctx.fillStyle = '#fb923c';
+            ctx.shadowColor = '#fb923c';
+            ctx.shadowBlur = 20;
+        } else if (isVisited) {
+            ctx.fillStyle = '#34d399';
+            ctx.shadowColor = '#34d399';
+            ctx.shadowBlur = 12;
+        } else {
+            ctx.fillStyle = '#818cf8';
+            ctx.shadowBlur = 0;
+        }
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 14px Fredoka';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(n.label, x, y);
+    });
+}
+
+// ============ ACTIONS ============
+function setSortAlgo(algo) {
+    sortState.algo = algo;
+    generateArray();
+    renderSidebar();
+    renderViz();
+    playSound(600, 0.06);
+}
+
+function startSort() {
+    generateSortSteps();
+    sortState.comparisons = 0;
+    sortState.swaps = 0;
+    clearLog();
+    togglePlay();
+    showToast('Sorting with ' + SORT_ALGOS[sortState.algo].name + '!');
+}
+
+function pushStack() {
+    var input = document.getElementById('stackInput');
+    var val = parseInt(input.value);
+    if (isNaN(val)) { showToast('Enter a number!'); return; }
+    if (stackState.items.length >= stackState.maxSize) { showToast('Stack overflow!'); return; }
+    stackState.items.push({val:val, color:COLORS[stackState.items.length % COLORS.length], emoji:EMOJIS[stackState.items.length % EMOJIS.length]});
+    addLog('PUSH', val + ' added to top');
+    playSound(800, 0.06);
+    renderSidebar();
+    renderViz();
+}
+
+function popStack() {
+    if (!stackState.items.length) { showToast('Stack underflow!'); return; }
+    var item = stackState.items.pop();
+    addLog('POP', item.val + ' removed from top');
+    playSound(400, 0.06);
+    showToast('Popped: ' + item.val);
+    renderSidebar();
+    renderViz();
+}
+
+function peekStack() {
+    if (!stackState.items.length) { showToast('Stack is empty!'); return; }
+    stackState.items.forEach(function(it) { it.highlight = false; });
+    stackState.items[stackState.items.length-1].highlight = true;
+    showToast('Top: ' + stackState.items[stackState.items.length-1].val);
+    renderViz();
+    setTimeout(function() { stackState.items.forEach(function(it){it.highlight=false}); renderViz(); }, 1500);
+}
+
+function clearStack() {
+    stackState.items = [];
+    clearLog();
+    renderSidebar();
+    renderViz();
+}
+
+function enqueue() {
+    var input = document.getElementById('queueInput');
+    var val = parseInt(input.value);
+    if (isNaN(val)) { showToast('Enter a number!'); return; }
+    if (queueState.items.length >= queueState.maxSize) { showToast('Queue is full!'); return; }
+    queueState.items.push({val:val, color:COLORS[queueState.items.length % COLORS.length], emoji:EMOJIS[queueState.items.length % EMOJIS.length]});
+    addLog('ENQUEUE', val + ' added to rear');
+    playSound(800, 0.06);
+    renderSidebar();
+    renderViz();
+}
+
+function dequeue() {
+    if (!queueState.items.length) { showToast('Queue is empty!'); return; }
+    var item = queueState.items.shift();
+    addLog('DEQUEUE', item.val + ' removed from front');
+    playSound(400, 0.06);
+    showToast('Dequeued: ' + item.val);
+    renderSidebar();
+    renderViz();
+}
+
+function peekQueue() {
+    if (!queueState.items.length) { showToast('Queue is empty!'); return; }
+    queueState.items.forEach(function(it){it.highlight=false});
+    queueState.items[0].highlight = true;
+    showToast('Front: ' + queueState.items[0].val);
+    renderViz();
+    setTimeout(function(){ queueState.items.forEach(function(it){it.highlight=false}); renderViz(); }, 1500);
+}
+
+function clearQueue() {
+    queueState.items = [];
+    clearLog();
+    renderSidebar();
+    renderViz();
+}
+
+function llInsertHead() {
+    var input = document.getElementById('llInput');
+    var val = parseInt(input.value);
+    if (isNaN(val)) { showToast('Enter a number!'); return; }
+    llState.nodes.unshift(val);
+    llState.highlightIdx = 0;
+    addLog('INSERT HEAD', val);
+    playSound(800, 0.06);
+    renderSidebar();
+    renderViz();
+    setTimeout(function(){ llState.highlightIdx = -1; renderViz(); }, 1200);
+}
+
+function llInsertTail() {
+    var input = document.getElementById('llInput');
+    var val = parseInt(input.value);
+    if (isNaN(val)) { showToast('Enter a number!'); return; }
+    llState.nodes.push(val);
+    llState.highlightIdx = llState.nodes.length - 1;
+    addLog('INSERT TAIL', val);
+    playSound(800, 0.06);
+    renderSidebar();
+    renderViz();
+    setTimeout(function(){ llState.highlightIdx = -1; renderViz(); }, 1200);
+}
+
+function llDeleteHead() {
+    if (!llState.nodes.length) { showToast('List is empty!'); return; }
+    var val = llState.nodes.shift();
+    addLog('DELETE HEAD', val);
+    playSound(400, 0.06);
+    showToast('Deleted: ' + val);
+    renderSidebar();
+    renderViz();
+}
+
+function llSearch() {
+    var input = document.getElementById('llInput');
+    var val = parseInt(input.value);
+    if (isNaN(val)) { showToast('Enter a value to search!'); return; }
+    llState.foundIdx = -1;
+    llState.highlightIdx = -1;
+    var i = 0;
+    function step() {
+        if (i >= llState.nodes.length) {
+            llState.highlightIdx = -1;
+            showToast('Not found!');
+            renderViz();
+            return;
+        }
+        llState.highlightIdx = i;
+        renderViz();
+        if (llState.nodes[i] === val) {
+            llState.foundIdx = i;
+            llState.highlightIdx = -1;
+            showToast('Found at index ' + i + '!');
+            burstConfetti(300, 200);
+            renderViz();
+            setTimeout(function(){ llState.foundIdx = -1; renderViz(); }, 2000);
+            return;
+        }
+        i++;
+        setTimeout(step, 400);
+    }
+    step();
+}
+
+function llReverse() {
+    llState.nodes.reverse();
+    addLog('REVERSE', 'List reversed');
+    playSound(700, 0.06);
+    renderViz();
+}
+
+function llClear() {
+    llState.nodes = [];
+    clearLog();
+    renderSidebar();
+    renderViz();
+}
+
+function bstInsertAction() {
+    var input = document.getElementById('bstInput');
+    var val = parseInt(input.value);
+    if (isNaN(val)) { showToast('Enter a number!'); return; }
+    bstState.root = bstInsert(bstState.root, val);
+    addLog('INSERT', val + ' (path: ' + bstState.highlightPath.join(' > ') + ')');
+    playSound(800, 0.06);
+    renderSidebar();
+    renderViz();
+    setTimeout(function(){ bstState.highlightPath = []; renderViz(); }, 1500);
+}
+
+function bstSearchAction() {
+    var input = document.getElementById('bstInput');
+    var val = parseInt(input.value);
+    if (isNaN(val)) { showToast('Enter a value!'); return; }
+    bstSearch(bstState.root, val);
+    if (bstState.foundNode) {
+        showToast('Found ' + val + '!');
+        burstConfetti(400, 200);
+    } else {
+        showToast('Not found!');
+    }
+    addLog('SEARCH', val + ' path: ' + bstState.highlightPath.join(' > ') + (bstState.foundNode ? ' FOUND' : ' NOT FOUND'));
+    renderViz();
+    setTimeout(function(){ bstState.highlightPath = []; bstState.foundNode = null; renderViz(); }, 2000);
+}
+
+function bstDeleteAction() {
+    var input = document.getElementById('bstInput');
+    var val = parseInt(input.value);
+    if (isNaN(val)) { showToast('Enter a value!'); return; }
+    bstState.root = bstDelete(bstState.root, val);
+    addLog('DELETE', val);
+    playSound(400, 0.06);
+    renderSidebar();
+    renderViz();
+}
+
+function bstTraversalAction(type) {
+    var result = bstTraversal(bstState.root, type);
+    showToast(type + ': ' + result.join(', '));
+    addLog(type.toUpperCase(), result.join(', '));
+
+    // Animate traversal
+    bstState.highlightPath = [];
+    var i = 0;
+    function step() {
+        if (i >= result.length) {
+            setTimeout(function(){ bstState.highlightPath = []; renderViz(); }, 1000);
+            return;
+        }
+        bstState.highlightPath.push(result[i]);
+        playSound(400 + i * 40, 0.04);
+        renderViz();
+        i++;
+        setTimeout(step, 300);
+    }
+    step();
+}
+
+function bstRandomTree() {
+    bstState.root = null;
+    bstState.highlightPath = [];
+    bstState.foundNode = null;
+    var count = Math.floor(Math.random()*6) + 5;
+    var used = {};
+    for (var i = 0; i < count; i++) {
+        var v;
+        do { v = Math.floor(Math.random()*99)+1; } while(used[v]);
+        used[v] = true;
+        bstState.root = bstInsert(bstState.root, v);
+    }
+    bstState.highlightPath = [];
+    addLog('RANDOM', count + ' nodes generated');
+    playSound(1000, 0.08);
+    burstConfetti(400, 200);
+    renderSidebar();
+    renderViz();
+}
+
+function bstClear() {
+    bstState.root = null;
+    bstState.highlightPath = [];
+    bstState.foundNode = null;
+    clearLog();
+    renderSidebar();
+    renderViz();
+}
+
+function startGraphTraversal() {
+    generateGraphSteps();
+    graphState.visited = [];
+    graphState.current = -1;
+    clearLog();
+    togglePlay();
+    showToast(graphState.algo.toUpperCase() + ' traversal started!');
+}
+
+// ============ PLAYBACK ============
+function togglePlay() {
+    if (isPlaying) { stopPlay(); return; }
+    isPlaying = true;
+    document.getElementById('playBtn').classList.add('active');
+    document.getElementById('playBtn').innerHTML = '&#9646;&#9646;';
+    runStep();
+}
+
+function stopPlay() {
+    isPlaying = false;
+    if (animTimer) { clearTimeout(animTimer); animTimer = null; }
+    var btn = document.getElementById('playBtn');
+    if (btn) { btn.classList.remove('active'); btn.innerHTML = '&#9654;'; }
+}
+
+function runStep() {
+    if (!isPlaying || stepIndex >= stepQueue.length) {
+        stopPlay();
+        if (stepIndex >= stepQueue.length && stepQueue.length > 0) {
+            if (currentCat === 'sorting') {
+                sortState.states = sortState.array.map(function() { return 'sorted'; });
+                renderViz();
+                burstConfetti(window.innerWidth/2, window.innerHeight/2);
+                showToast('Sorted!');
+            } else if (currentCat === 'graph') {
+                showToast('Traversal complete!');
+                burstConfetti(window.innerWidth/2, window.innerHeight/2);
+            }
+        }
+        return;
+    }
+
+    var step = stepQueue[stepIndex];
+    stepIndex++;
+
+    if (currentCat === 'sorting') applySortStep(step);
+    else if (currentCat === 'graph') applyGraphStep(step);
+
+    var delay = Math.max(30, 600 - speed * 55);
+    animTimer = setTimeout(runStep, delay);
+}
+
+function stepOnce() {
+    if (stepIndex >= stepQueue.length) return;
+    var step = stepQueue[stepIndex];
+    stepIndex++;
+    if (currentCat === 'sorting') applySortStep(step);
+    else if (currentCat === 'graph') applyGraphStep(step);
+}
+
+function stepBack() {
+    stepIndex = 0;
+    stopPlay();
+    if (currentCat === 'sorting') {
+        generateArray();
+        renderSidebar();
+    } else if (currentCat === 'graph') {
+        graphState.visited = [];
+        graphState.current = -1;
+    }
+    clearLog();
+    renderViz();
+}
+
+function applySortStep(step) {
+    sortState.array = step.array.slice();
+    sortState.states = sortState.array.map(function() { return ''; });
+
+    if (step.type === 'compare') {
+        sortState.comparisons++;
+        step.indices.forEach(function(i) { sortState.states[i] = 'comparing'; });
+        addLog('<span class="log-compare">COMPARE</span>', 'indices ' + step.indices.join(', '));
+        playSound(300 + sortState.array[step.indices[0]] * 5, 0.02);
+    } else if (step.type === 'swap') {
+        sortState.swaps++;
+        step.indices.forEach(function(i) { sortState.states[i] = 'swapping'; });
+        addLog('<span class="log-swap">SWAP</span>', 'indices ' + step.indices.join(', '));
+        playSound(500, 0.03);
+    } else if (step.type === 'sorted') {
+        sortState.states[step.index] = 'sorted';
+    } else if (step.type === 'pivot') {
+        sortState.states[step.index] = 'pivot';
+    } else if (step.type === 'active') {
+        sortState.states[step.index] = 'active';
+    } else if (step.type === 'done') {
+        sortState.states = sortState.array.map(function() { return 'sorted'; });
+        sortState.sorted = true;
+    }
+
+    // Keep previously sorted bars
+    if (step.type !== 'done') {
+        for (var i = 0; i < stepIndex; i++) {
+            if (stepQueue[i].type === 'sorted' && sortState.states[stepQueue[i].index] === '') {
+                sortState.states[stepQueue[i].index] = 'sorted';
+            }
+        }
+    }
+
+    var compEl = document.getElementById('compCount');
+    var swapEl = document.getElementById('swapCount');
+    if (compEl) compEl.textContent = sortState.comparisons;
+    if (swapEl) swapEl.textContent = sortState.swaps;
+    renderViz();
+}
+
+function applyGraphStep(step) {
+    if (step.type === 'done') return;
+    graphState.visited = step.visited || [];
+    graphState.current = step.node;
+    var action = step.type === 'process' ? 'PROCESS' : 'VISIT';
+    addLog('<span class="log-action">' + action + '</span>', 'Node ' + step.node);
+    playSound(400 + step.node * 80, 0.04);
+    renderViz();
+}
+
+function updateSpeed() {
+    speed = parseInt(document.getElementById('speedSlider').value);
+    document.getElementById('speedVal').textContent = speed + 'x';
+}
+
+// ============ UTILITIES ============
+function playSound(freq, vol) {
+    try {
+        var ctx = new (window.AudioContext || window.webkitAudioContext)();
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.frequency.value = freq;
+        osc.type = 'sine';
+        gain.gain.value = vol || 0.05;
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
+        osc.start(ctx.currentTime);
+        osc.stop(ctx.currentTime + 0.15);
+    } catch(e) {}
+}
+
+function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.innerHTML = msg; t.classList.add('show');
+    setTimeout(function() { t.classList.remove('show'); }, 2200);
+}
+
+function burstConfetti(x, y) {
+    var container = document.createElement('div');
+    container.className = 'confetti';
+    container.style.left = x + 'px';
+    container.style.top = y + 'px';
+    document.body.appendChild(container);
+    var colors = ['#38bdf8','#818cf8','#34d399','#fb923c','#f472b6','#fbbf24','#e879f9','#f87171'];
+    for (var i = 0; i < 24; i++) {
+        var piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.background = colors[Math.floor(Math.random()*colors.length)];
+        piece.style.left = (Math.random()-0.5)*160 + 'px';
+        piece.style.width = (Math.random()*6+4) + 'px';
+        piece.style.height = (Math.random()*6+4) + 'px';
+        piece.style.borderRadius = Math.random()>0.5 ? '50%' : '2px';
+        piece.style.animationDuration = (Math.random()*1+0.8) + 's';
+        piece.style.animationDelay = (Math.random()*0.3) + 's';
+        container.appendChild(piece);
+    }
+    setTimeout(function() { container.remove(); }, 2500);
+}
+
+function toggleTheme() {
+    var c = document.documentElement.getAttribute('data-theme');
+    var n = c === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', n);
+    document.getElementById('themeBtn').innerHTML = n === 'light' ? '&#9728;&#65039;' : '&#127769;';
+    playSound(n === 'light' ? 900 : 500, 0.06);
+    renderViz(); // re-render canvas-based vizs for theme colors
+}
+
+function addLog(action, detail) {
+    var body = document.getElementById('logBody');
+    var entry = document.createElement('div');
+    entry.className = 'log-entry';
+    entry.innerHTML = '<span class="log-step">[' + stepIndex + ']</span> <span class="log-action">' + action + '</span> ' + detail;
+    body.insertBefore(entry, body.firstChild);
+    if (body.children.length > 50) body.removeChild(body.lastChild);
+}
+
+function clearLog() {
+    document.getElementById('logBody').innerHTML = '';
+}
+
+// ============ INIT ============
+generateArray();
+generateGraph();
+renderCatTabs();
+renderSidebar();
+renderViz();
+updatePlaybackVisibility();
+</script>
+</body>
+</html>
