@@ -3,221 +3,468 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DSA Playground - Interactive Data Structures & Algorithms</title>
+<title>DSA Playground</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@500;600;700;800&family=Lexend:wght@400;500;600&family=Patrick+Hand&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
-
 :root {
-    --bg: #0f172a;
-    --bg2: #1e293b;
-    --bg3: #0b1120;
-    --accent: #38bdf8;
-    --accent2: #818cf8;
-    --green: #34d399;
-    --orange: #fb923c;
-    --pink: #f472b6;
-    --purple: #a78bfa;
-    --red: #f87171;
-    --yellow: #fbbf24;
-    --teal: #2dd4bf;
-    --text: #e2e8f0;
-    --muted: #94a3b8;
-    --heading: #f1f5f9;
-    --border: #334155;
-    --soft: rgba(56,189,248,0.1);
-    --fun-gradient: linear-gradient(135deg, #38bdf8, #818cf8, #f472b6, #fb923c, #34d399);
+    --paper: #FBFCFF;
+    --ruled: #DDE7F6;
+    --margin: #F3B0B0;
+    --card: #FFFFFF;
+    --ink: #1D2433;
+    --muted: #586277;
+    --shadow: #1D2433;
+    --yellow: #FFC72C;
+    --red: #D7263D;
+    --teal: #0F766E;
+    --teal-tint: #D3F0EA;
+    --blue: #2563EB;
+    --blue-tint: #D9EEFF;
+    --orange: #B45309;
+    --orange-tint: #FDEBD3;
+    --pink: #DB2777;
+    --pink-tint: #FFDCE1;
+    --purple: #7C3AED;
+    --purple-tint: #EDE9FE;
+    --p1: #FFF1B8;
+    --p2: #FFDCE1;
+    --p3: #D9EEFF;
+    --p4: #DDF5D8;
+    --code-bg: #1E2433;
+    --code-ink: #E7ECF3;
+    --code-hi: #7ED3C2;
+    --code-str: #FFD27A;
+    --ok: #15803D;
+    --bad: #C2410C;
+    --f-display: "Baloo Tamma 2", system-ui, sans-serif;
+    --f-body: "Lexend", "Segoe UI", system-ui, sans-serif;
+    --f-hand: "Patrick Hand", "Comic Sans MS", cursive;
+    --f-mono: "JetBrains Mono", Consolas, monospace;
 }
-[data-theme="light"] {
-    --bg: #faf5ff; --bg2: #fff; --bg3: #f0e7ff;
-    --accent: #7c3aed; --accent2: #2563eb;
-    --green: #059669; --orange: #d97706; --pink: #db2777;
-    --purple: #7c3aed; --red: #dc2626; --yellow: #b45309; --teal: #0d9488;
-    --text: #334155; --muted: #64748b; --heading: #0f172a;
-    --border: #d8b4fe; --soft: rgba(124,58,237,0.08);
+[data-theme="dark"] {
+    --paper: #16201B; --ruled: #1F2C26; --margin: #4E2A2C;
+    --card: #1E2A24; --ink: #EEF2EA; --muted: #A9B6AD; --shadow: #050807;
+    --yellow: #FFD34D; --red: #FF6B7A;
+    --teal: #4FD1BF; --teal-tint: #123A35;
+    --blue: #60A5FA; --blue-tint: #1B3142;
+    --orange: #F0A955; --orange-tint: #3A2A17;
+    --pink: #F472B6; --pink-tint: #3E242A;
+    --purple: #A78BFA; --purple-tint: #2E1F54;
+    --p1: #3A3417; --p2: #3E242A; --p3: #1B3142; --p4: #1F3A24;
+    --code-bg: #0D1310; --code-ink: #E4EAE3; --code-hi: #6FD6C3; --code-str: #F5C76A;
+    --ok: #5BD68A; --bad: #FF9166;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Fredoka','Segoe UI',sans-serif;background:var(--bg);color:var(--text);height:100vh;overflow:hidden;display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:6px}
 
-body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle at 2px 2px,var(--border) 1px,transparent 0);background-size:40px 40px;opacity:.3;pointer-events:none;z-index:0;animation:bgDrift 20s linear infinite}
-@keyframes bgDrift{0%{transform:translate(0,0)}100%{transform:translate(40px,40px)}}
+body{
+    font:400 16px/1.7 var(--f-body);
+    background-color:var(--paper);
+    background-image:
+        linear-gradient(90deg, transparent 58px, var(--margin) 58px, var(--margin) 60px, transparent 60px),
+        repeating-linear-gradient(180deg, transparent 0 31px, var(--ruled) 31px 32px);
+    background-attachment:local;
+    color:var(--ink);
+    height:100vh;overflow:hidden;display:flex;flex-direction:column;
+    -webkit-font-smoothing:antialiased;
+}
+@media(max-width:760px){
+    body{background-image:repeating-linear-gradient(180deg, transparent 0 31px, var(--ruled) 31px 32px)}
+}
+
+/* FLAG STRIPE */
+.flag{height:10px;background:linear-gradient(180deg, var(--yellow) 0 50%, var(--red) 50% 100%);flex-shrink:0}
+
+/* STICKER */
+.sticker{background:var(--card);border:2.5px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--shadow)}
+.sticker.wobble{transition:transform .18s ease}
+.sticker.wobble:hover{transform:rotate(-1deg) scale(1.01)}
+
+/* TAG */
+.tag{
+    display:inline-block;font:700 14px/1 var(--f-display);letter-spacing:.04em;text-transform:uppercase;
+    background:var(--yellow);color:#1D2433;border:2.5px solid var(--ink);border-radius:999px;
+    padding:7px 14px 5px;box-shadow:3px 3px 0 var(--shadow);
+}
 
 /* HEADER */
-.header{background:var(--bg2);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;position:relative;z-index:10;backdrop-filter:blur(10px)}
-.logo{font-size:20px;font-weight:700;background:var(--fun-gradient);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:logoShift 4s ease infinite}
-@keyframes logoShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.header-r{display:flex;gap:8px;align-items:center}
-.cat-tabs{display:flex;background:var(--bg3);border-radius:12px;overflow:hidden;border:1px solid var(--border);flex-wrap:wrap}
-.cat-tab{padding:8px 16px;font-size:12px;font-weight:600;cursor:pointer;color:var(--muted);border:none;background:none;font-family:inherit;transition:all .3s cubic-bezier(.34,1.56,.64,1);white-space:nowrap}
-.cat-tab:hover{color:var(--text);transform:scale(1.05)}
-.cat-tab.active{background:var(--fun-gradient);background-size:200% 200%;animation:logoShift 3s ease infinite;color:#fff}
-.icon-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--border);background:none;color:var(--text);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .3s cubic-bezier(.34,1.56,.64,1);font-family:inherit}
-.icon-btn:hover{border-color:var(--accent);transform:scale(1.15) rotate(15deg);box-shadow:0 0 20px rgba(56,189,248,0.3)}
+.header{padding:14px 24px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;position:relative;z-index:10}
+.logo{font:800 28px/1 var(--f-display);color:var(--ink);display:flex;align-items:center;gap:10px}
+.logo .hl{background:linear-gradient(transparent 55%, var(--yellow) 55% 88%, transparent 88%);padding-inline:4px}
+.header-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* CATEGORY TABS - sticker buttons */
+.cat-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.cat-tab{
+    cursor:pointer;background:var(--card);border:2.5px solid var(--ink);border-radius:12px;
+    padding:9px 16px;font:700 16px/1 var(--f-body);
+    box-shadow:3px 3px 0 var(--shadow);transition:all .12s ease;white-space:nowrap;
+}
+.cat-tab:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--shadow)}
+.cat-tab.active{background:var(--ink);color:var(--paper);box-shadow:none;transform:translate(3px,3px)}
+
+.icon-btn{
+    cursor:pointer;width:38px;height:38px;border-radius:12px;
+    border:2.5px solid var(--ink);background:var(--card);color:var(--ink);font-size:17px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:3px 3px 0 var(--shadow);transition:all .12s ease;
+}
+.icon-btn:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--shadow)}
+.icon-btn:active{box-shadow:none;transform:translate(3px,3px)}
 
 /* LAYOUT */
-.app{display:flex;flex:1;overflow:hidden;position:relative;z-index:1}
+.app{display:flex;flex:1;overflow:hidden;padding:8px 20px 16px;gap:16px}
 
 /* SIDEBAR */
-.sidebar{width:300px;background:var(--bg2);border-right:1px solid var(--border);overflow-y:auto;flex-shrink:0;padding:16px;backdrop-filter:blur(10px)}
-.sidebar::-webkit-scrollbar{width:6px}
-.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
-.sidebar::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+.sidebar{width:300px;overflow-y:auto;flex-shrink:0;padding:18px;display:flex;flex-direction:column;gap:4px}
+.sidebar::-webkit-scrollbar{width:5px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--ruled);border-radius:3px}
 
-.ctrl-group{margin-bottom:16px;animation:slideUp .4s ease backwards}
-@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.ctrl-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:6px}
-.ctrl-label::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;animation:pulse 2s ease infinite}
-@keyframes pulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.3)}}
+.ctrl-group{margin-bottom:14px}
+.ctrl-label{font:600 12px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.ctrl-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 
-.ctrl-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-.pill{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;border:1.5px solid var(--border);background:none;color:var(--text);cursor:pointer;transition:all .25s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;font-family:inherit}
-.pill:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px) scale(1.05);box-shadow:0 4px 12px rgba(56,189,248,0.15)}
-.pill.active{background:var(--soft);border-color:var(--accent);color:var(--accent);box-shadow:0 2px 8px rgba(56,189,248,0.2)}
+/* PILL BUTTONS - sticker press style */
+.pill{
+    cursor:pointer;background:var(--card);border:2.5px solid var(--ink);border-radius:12px;
+    padding:8px 15px;font:600 15px/1 var(--f-body);
+    box-shadow:3px 3px 0 var(--shadow);transition:all .1s ease;white-space:nowrap;
+}
+.pill:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--shadow)}
+.pill.active{background:var(--teal);color:#fff;box-shadow:none;transform:translate(3px,3px)}
 
 .slider-row{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.slider-row label{font-size:12px;color:var(--muted);min-width:55px;font-weight:500}
-.slider-row input[type=range]{flex:1;accent-color:var(--accent);height:4px;cursor:pointer}
-.slider-row .val{font-size:12px;font-weight:700;color:var(--accent);min-width:35px;text-align:right}
+.slider-row label{font:500 13px/1 var(--f-body);color:var(--muted);min-width:55px}
+.slider-row input[type=range]{flex:1;accent-color:var(--teal);height:5px;cursor:pointer}
+.slider-row .val{font:600 13px/1 var(--f-mono);color:var(--teal);min-width:35px;text-align:right}
 
-.action-btn{width:100%;padding:10px;border-radius:14px;border:1.5px solid var(--border);background:none;color:var(--text);font-size:14px;font-weight:600;cursor:pointer;transition:all .3s cubic-bezier(.34,1.56,.64,1);font-family:inherit;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:8px}
-.action-btn:hover{transform:scale(1.02);box-shadow:0 4px 16px rgba(56,189,248,0.15)}
-.action-btn:active{transform:scale(0.98)}
-.action-btn.primary{border-color:var(--green);color:var(--green);background:rgba(52,211,153,0.1)}
-.action-btn.primary:hover{background:rgba(52,211,153,0.2);box-shadow:0 4px 16px rgba(52,211,153,0.2)}
-.action-btn.danger{border-color:var(--red);color:var(--red);background:rgba(248,113,113,0.1)}
-.action-btn.accent{border-color:var(--accent);color:var(--accent);background:rgba(56,189,248,0.1)}
-.action-btn.purple{border-color:var(--purple);color:var(--purple);background:rgba(167,139,250,0.1)}
-.action-btn.orange{border-color:var(--orange);color:var(--orange);background:rgba(251,146,60,0.1)}
+/* ACTION BTNS */
+.action-btn{
+    width:100%;cursor:pointer;border:2.5px solid var(--ink);border-radius:14px;
+    padding:14px;font:700 17px/1 var(--f-body);
+    box-shadow:4px 4px 0 var(--shadow);transition:all .12s ease;
+    margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.action-btn:hover{transform:translate(1px,1px);box-shadow:3px 3px 0 var(--shadow)}
+.action-btn:active{box-shadow:none;transform:translate(4px,4px)}
+.action-btn.primary{background:var(--teal);color:#fff}
+.action-btn.danger{background:var(--red);color:#fff}
+.action-btn.accent{background:var(--blue);color:#fff}
+.action-btn.purple{background:var(--purple);color:#fff}
+.action-btn.orange{background:var(--orange);color:#fff}
+.action-btn.plain{background:var(--card);color:var(--ink)}
 
-.input-row{display:flex;gap:6px;margin-bottom:8px}
-.num-input{flex:1;padding:8px 12px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg3);color:var(--text);font-size:13px;outline:none;font-family:inherit;text-align:center}
-.num-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(56,189,248,0.15)}
+.input-row{display:flex;gap:8px;margin-bottom:10px}
+.num-input{
+    flex:1;padding:12px 14px;border-radius:12px;border:2.5px solid var(--ink);
+    background:var(--card);color:var(--ink);font:600 17px/1 var(--f-body);text-align:center;
+}
+.num-input:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-tint)}
+.num-input::placeholder{color:var(--muted);font-weight:400}
 
-/* STATS BAR */
-.stats-bar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.stat-card{flex:1;min-width:80px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:8px 12px;text-align:center}
-.stat-val{font-size:20px;font-weight:700;color:var(--accent);line-height:1.2}
-.stat-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+/* STATS - bignum style */
+.stats-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.stat-card{
+    flex:1;min-width:70px;background:var(--card);border:2.5px solid var(--ink);border-radius:14px;
+    padding:10px;display:grid;gap:2px;text-align:center;
+}
+.stat-val{font:800 32px/1 var(--f-display);color:var(--teal);font-variant-numeric:tabular-nums}
+.stat-label{font:600 11px/1.3 var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
 
 /* INFO BOX */
-.info-box{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px}
-.info-box .info-title{font-size:13px;font-weight:700;color:var(--heading);margin-bottom:4px}
-.info-box .info-text{font-size:12px;color:var(--muted);line-height:1.5}
-.info-box .complexity{display:flex;gap:12px;margin-top:6px}
-.info-box .complexity span{font-size:11px;font-weight:600;padding:3px 10px;border-radius:8px;background:var(--soft);color:var(--accent)}
+.info-box{
+    background:var(--p4);border:2.5px solid var(--ink);border-radius:18px;
+    padding:16px;margin-bottom:14px;box-shadow:4px 4px 0 var(--shadow);
+}
+.info-box .info-title{font:800 18px/1.1 var(--f-display);color:var(--ink);margin-bottom:6px}
+.info-box .info-text{font:400 18px/1.4 var(--f-hand);color:var(--muted)}
+.info-box .complexity{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.info-box .complexity span{
+    font:500 12px/1 var(--f-mono);padding:5px 10px;border-radius:8px;
+    background:var(--card);color:var(--teal);border:2px solid var(--ink);
+}
 
-/* MAIN AREA */
-.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
-.viz-area{flex:1;display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto;position:relative}
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;gap:10px}
+.viz-area{
+    flex:1;display:flex;align-items:center;justify-content:center;
+    padding:16px;overflow:hidden;position:relative;min-height:0;
+}
 
-/* PLAYBACK CONTROLS */
-.playback{display:flex;gap:8px;align-items:center;justify-content:center;padding:8px 16px;background:var(--bg2);border-top:1px solid var(--border)}
-.play-btn{width:44px;height:44px;border-radius:50%;border:2px solid var(--green);background:rgba(52,211,153,0.1);color:var(--green);font-size:18px;cursor:pointer;transition:all .3s cubic-bezier(.34,1.56,.64,1);font-family:inherit;display:flex;align-items:center;justify-content:center}
-.play-btn:hover{transform:scale(1.1);box-shadow:0 0 20px rgba(52,211,153,0.3)}
-.play-btn.active{border-color:var(--orange);color:var(--orange);background:rgba(251,146,60,0.1)}
-.step-btn{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--border);background:none;color:var(--text);font-size:14px;cursor:pointer;transition:all .2s;font-family:inherit;display:flex;align-items:center;justify-content:center}
-.step-btn:hover{border-color:var(--accent);color:var(--accent)}
-.speed-control{display:flex;align-items:center;gap:6px;margin-left:16px}
-.speed-control label{font-size:11px;color:var(--muted);font-weight:600}
-.speed-control input{width:80px;accent-color:var(--accent)}
-.speed-control .val{font-size:11px;color:var(--accent);font-weight:700;min-width:30px}
+/* PLAYBACK - sticker bar */
+.playback{
+    display:flex;gap:10px;align-items:center;justify-content:center;
+    padding:10px 18px;
+}
+.play-btn{
+    width:56px;height:56px;border-radius:50%;
+    border:2.5px solid var(--ink);background:var(--teal);color:#fff;font-size:24px;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;
+    box-shadow:4px 4px 0 var(--shadow);transition:all .12s ease;
+}
+.play-btn:hover{transform:translate(1px,1px);box-shadow:3px 3px 0 var(--shadow)}
+.play-btn:active{box-shadow:none;transform:translate(4px,4px)}
+.play-btn.active{background:var(--red)}
+.step-btn{
+    width:38px;height:38px;border-radius:12px;
+    border:2.5px solid var(--ink);background:var(--card);color:var(--ink);font-size:16px;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;
+    box-shadow:3px 3px 0 var(--shadow);transition:all .1s ease;
+}
+.step-btn:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--shadow)}
+.step-btn:active{box-shadow:none;transform:translate(3px,3px)}
+.speed-control{display:flex;align-items:center;gap:8px;margin-left:16px}
+.speed-control label{font:600 12px/1 var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.speed-control input{width:80px;accent-color:var(--teal)}
+.speed-control .val{font:600 13px/1 var(--f-mono);color:var(--teal);min-width:30px}
 
 /* LOG */
-.log-panel{background:var(--bg2);border-top:1px solid var(--border);max-height:120px;overflow-y:auto;padding:8px 16px;font-size:12px;font-family:'SF Mono','Fira Code',monospace;color:var(--muted);transition:max-height .3s}
-.log-panel.collapsed{max-height:32px;overflow:hidden}
+.log-panel{
+    background:var(--code-bg);border:2.5px solid var(--ink);border-radius:14px;
+    max-height:110px;overflow-y:auto;padding:10px 16px;
+    font:400 12px/1.5 var(--f-mono);color:var(--code-ink);
+    box-shadow:4px 4px 0 var(--shadow);transition:max-height .3s;
+}
+.log-panel.collapsed{max-height:34px;overflow:hidden}
 .log-header{display:flex;justify-content:space-between;align-items:center;cursor:pointer;margin-bottom:4px}
-.log-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-family:'Fredoka',sans-serif}
-.log-entry{padding:2px 0;border-bottom:1px solid rgba(51,65,85,0.3)}
-.log-entry .log-step{color:var(--accent);font-weight:700}
-.log-entry .log-action{color:var(--green)}
+.log-title{font:600 11px/1 var(--f-mono);text-transform:uppercase;letter-spacing:1px;color:var(--code-hi)}
+.log-entry{padding:3px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.log-entry .log-step{color:var(--code-hi);font-weight:600}
+.log-entry .log-action{color:var(--code-str)}
 .log-entry .log-compare{color:var(--yellow)}
-.log-entry .log-swap{color:var(--pink)}
+.log-entry .log-swap{color:var(--red)}
 
-/* ========== SORTING VIZ ========== */
-.sort-container{display:flex;align-items:flex-end;gap:3px;height:100%;max-height:400px;padding:20px}
-.sort-bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:all .3s cubic-bezier(.34,1.56,.64,1);position:relative;border-radius:8px 8px 4px 4px;min-width:20px}
-.sort-bar .bar-val{font-size:10px;font-weight:700;color:var(--heading);margin-bottom:4px;opacity:.8}
-.sort-bar .bar-fill{width:100%;border-radius:8px 8px 4px 4px;transition:all .3s cubic-bezier(.34,1.56,.64,1)}
-.sort-bar.comparing .bar-fill{box-shadow:0 0 20px var(--yellow);transform:scaleX(1.1)}
-.sort-bar.swapping .bar-fill{box-shadow:0 0 20px var(--pink);transform:scaleY(1.05)}
-.sort-bar.sorted .bar-fill{box-shadow:0 0 12px var(--green)}
-.sort-bar.pivot .bar-fill{box-shadow:0 0 20px var(--purple)}
-.sort-bar.active .bar-fill{box-shadow:0 0 16px var(--accent)}
+/* ========== ARRAY ========== */
+.arr-container{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;max-width:700px}
+.arr-boxes{display:flex;gap:0;flex-wrap:wrap;justify-content:center}
+.arr-cell{
+    display:flex;flex-direction:column;align-items:center;transition:all .3s cubic-bezier(.34,1.56,.64,1);
+}
+.arr-box{
+    width:68px;height:72px;border:2.5px solid var(--ink);background:var(--card);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    font:800 16px/1 var(--f-display);color:var(--ink);
+    transition:all .3s ease;position:relative;
+}
+.arr-cell:first-child .arr-box{border-radius:12px 0 0 12px}
+.arr-cell:last-child .arr-box{border-radius:0 12px 12px 0}
+.arr-cell:only-child .arr-box{border-radius:12px}
+.arr-box + .arr-box{border-left:none}
+.arr-cell:not(:first-child) .arr-box{border-left:none}
+.arr-idx{font:600 11px/1 var(--f-mono);color:var(--muted);margin-top:4px}
+.arr-box.highlight{background:var(--yellow);color:#1D2433;box-shadow:0 0 0 3px var(--yellow)}
+.arr-box.found{background:var(--teal);color:#fff;box-shadow:0 0 0 3px var(--teal)}
+.arr-box.removing{background:var(--red);color:#fff;box-shadow:0 0 0 3px var(--red)}
+.arr-box.inserting{background:var(--teal-tint);box-shadow:0 0 0 3px var(--teal)}
+.arr-label{
+    font:700 11px/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;
+    background:var(--yellow);color:#1D2433;border:2px solid var(--ink);border-radius:6px;
+    padding:3px 7px 2px;box-shadow:2px 2px 0 var(--shadow);position:absolute;top:-20px;white-space:nowrap;
+}
 
-/* ========== STACK/QUEUE VIZ ========== */
-.ds-container{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:500px}
-.ds-visual{position:relative;width:100%}
-.ds-block{padding:14px 24px;border-radius:12px;font-size:16px;font-weight:700;color:#fff;text-align:center;margin-bottom:6px;transition:all .4s cubic-bezier(.34,1.56,.64,1);box-shadow:0 4px 12px rgba(0,0,0,0.2);position:relative;display:flex;align-items:center;justify-content:center;gap:8px}
-.ds-block.entering{animation:blockEnter .5s cubic-bezier(.34,1.56,.64,1)}
-.ds-block.removing{animation:blockRemove .4s ease forwards}
-.ds-block.highlight{box-shadow:0 0 24px rgba(56,189,248,0.5);transform:scale(1.05)}
-.ds-block .block-idx{position:absolute;left:-30px;font-size:10px;color:var(--muted);font-weight:600}
-.ds-block .block-emoji{font-size:20px}
-@keyframes blockEnter{0%{transform:translateX(-60px) scale(0);opacity:0}100%{transform:translateX(0) scale(1);opacity:1}}
-@keyframes blockRemove{0%{transform:translateX(0) scale(1);opacity:1}100%{transform:translateX(60px) scale(0);opacity:0}}
+/* ========== SORTING ========== */
+.sort-container{display:flex;align-items:flex-end;gap:3px;flex:1;min-height:0;padding:10px 20px 20px;overflow:hidden}
+.sort-bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:all .3s ease;min-width:14px;height:100%}
+.sort-bar .bar-val{font:600 9px/1 var(--f-mono);color:var(--ink);margin-bottom:2px;display:flex;flex-direction:column;align-items:center;gap:1px}
+.sort-bar .bar-emoji{line-height:1}
+.sort-bar .bar-fill{width:100%;border-radius:6px 6px 2px 2px;border:2px solid var(--ink);transition:all .3s ease}
+.sort-bar.comparing .bar-fill{border-color:var(--yellow);box-shadow:0 0 12px var(--yellow)}
+.sort-bar.swapping .bar-fill{border-color:var(--red);box-shadow:0 0 12px var(--red)}
+.sort-bar.sorted .bar-fill{border-color:var(--teal);box-shadow:0 0 8px var(--teal)}
+.sort-bar.pivot .bar-fill{border-color:var(--purple);box-shadow:0 0 12px var(--purple)}
+.sort-bar.active .bar-fill{border-color:var(--blue);box-shadow:0 0 10px var(--blue)}
 
-.ds-pointer{font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1px;padding:4px 12px;border:1.5px dashed var(--accent);border-radius:8px;margin:4px 0}
-.queue-container{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;min-height:80px}
-.queue-container .ds-block{margin-bottom:0;min-width:60px}
-.queue-arrows{display:flex;justify-content:space-between;width:100%;padding:0 20px;margin-top:8px}
-.queue-arrow{font-size:12px;font-weight:700;color:var(--accent);display:flex;flex-direction:column;align-items:center;gap:2px}
+/* SORT NARRATION */
+.sort-wrap{display:flex;flex-direction:column;align-items:center;width:100%;height:100%;overflow:hidden}
+.sort-narration{
+    font:400 18px/1.3 var(--f-hand);color:var(--red);text-align:center;
+    padding:8px 18px;margin-bottom:4px;max-width:500px;
+    min-height:28px;transition:opacity .2s;
+}
+.sort-narration .step-label{
+    display:inline-block;font:700 11px/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;
+    background:var(--yellow);color:#1D2433;border:2px solid var(--ink);border-radius:6px;
+    padding:4px 8px 3px;box-shadow:2px 2px 0 var(--shadow);margin-right:6px;vertical-align:middle;
+}
+.sort-narration .step-label.swap{background:var(--pink-tint);color:var(--red)}
+.sort-narration .step-label.done{background:var(--teal-tint);color:var(--teal)}
+.sort-narration .step-label.pivot{background:var(--purple-tint);color:var(--purple)}
 
-/* ========== LINKED LIST VIZ ========== */
+/* ========== STACK / QUEUE ========== */
+.ds-container{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:420px}
+.ds-block{
+    padding:14px 28px;border-radius:14px;border:2.5px solid var(--ink);
+    font:700 16px/1 var(--f-display);color:#fff;text-align:center;margin-bottom:4px;
+    box-shadow:4px 4px 0 var(--shadow);transition:all .3s ease;position:relative;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.ds-block.highlight{box-shadow:0 0 0 4px var(--yellow),4px 4px 0 var(--shadow);transform:scale(1.04)}
+.ds-block .block-idx{position:absolute;left:-34px;font:600 12px/1 var(--f-mono);color:var(--muted)}
+.ds-block .block-emoji{font-size:22px}
+.ds-block.pancake{
+    border-radius:8px;padding:0;width:85%;margin:0 auto 0;
+    border:2.5px solid #7A5518;border-bottom-width:0;
+    height:28px;min-height:28px;
+    background:linear-gradient(180deg, #F5D590 0%, #E8B960 30%, #D4A24E 60%, #B8882E 100%);
+    color:#5C3D10;font:800 16px/1 var(--f-display);
+    box-shadow:none;position:relative;
+}
+.ds-block.pancake::after{
+    content:'';position:absolute;bottom:-6px;left:2px;right:2px;height:6px;
+    background:linear-gradient(180deg, #B8882E 0%, #8B6914 100%);
+    border-radius:0 0 6px 6px;border:2px solid #7A5518;border-top:none;
+}
+.ds-block.pancake .block-idx{color:#8B6914;left:-36px}
+.ds-block.pancake.highlight{outline:3px solid var(--yellow);outline-offset:2px;transform:scale(1.04)}
+.pancake-stack{position:relative;display:flex;flex-direction:column;align-items:center;padding-bottom:10px}
+/* syrup drip */
+.pancake-stack::before{
+    content:'';position:absolute;top:8px;right:12%;width:14px;
+    height:40%;max-height:80px;
+    background:linear-gradient(180deg, #C87A20 0%, #A0600A 100%);
+    border-radius:0 0 8px 8px;opacity:.7;z-index:5;
+}
+.plate{
+    width:110%;text-align:center;margin-top:10px;padding:0;position:relative;
+    height:18px;
+    background:linear-gradient(180deg, #E8E8E8 0%, #D0D0D0 40%, #BFBFBF 100%);
+    border:2.5px solid var(--ink);border-radius:6px 6px 12px 12px;
+    font:800 0px/0 var(--f-display);overflow:hidden;
+}
+.plate-label{
+    font:800 13px/1 var(--f-display);color:var(--muted);letter-spacing:.06em;
+    text-transform:uppercase;margin-top:6px;
+}
+.butter{
+    width:28px;height:14px;background:linear-gradient(180deg, #FFF9C4 0%, #FFE082 100%);
+    border:2px solid #D4A24E;border-radius:3px;
+    box-shadow:1px 1px 0 rgba(0,0,0,0.1);z-index:10;margin-bottom:2px;
+}
+.ds-pointer{
+    font:700 12px/1 var(--f-display);letter-spacing:.1em;text-transform:uppercase;
+    color:var(--red);padding:6px 14px;border:2px dashed var(--red);border-radius:8px;
+}
+.queue-container{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;min-height:80px}
+.queue-container .ds-block{margin-bottom:0;min-width:70px}
+.ds-block.queue-animal{border-radius:50%;width:72px;height:72px;padding:0;flex-direction:column;gap:2px}
+.queue-arrows{display:flex;justify-content:space-between;width:100%;padding:0 20px;margin-top:10px}
+.queue-arrow{font:700 12px/1 var(--f-display);color:var(--red);display:flex;flex-direction:column;align-items:center;gap:2px;letter-spacing:.06em;text-transform:uppercase}
+
+/* ========== LINKED LIST ========== */
 .ll-container{display:flex;align-items:center;gap:0;flex-wrap:wrap;justify-content:center;padding:20px}
-.ll-node{display:flex;align-items:center;animation:nodeEnter .4s cubic-bezier(.34,1.56,.64,1)}
-@keyframes nodeEnter{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
-.ll-node-box{width:70px;height:60px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,0.2);transition:all .3s cubic-bezier(.34,1.56,.64,1);cursor:pointer;position:relative}
-.ll-node-box:hover{transform:scale(1.08)}
-.ll-node-box.highlight{box-shadow:0 0 24px rgba(56,189,248,0.5);transform:scale(1.1)}
-.ll-node-box.found{box-shadow:0 0 24px rgba(52,211,153,0.5)}
-.ll-node-box .node-val{font-size:18px}
-.ll-node-box .node-label{font-size:8px;text-transform:uppercase;letter-spacing:.5px;opacity:.7;position:absolute;top:-16px;white-space:nowrap}
-.ll-arrow{font-size:20px;color:var(--accent);margin:0 4px;font-weight:700;animation:arrowPulse 1.5s ease infinite}
-@keyframes arrowPulse{0%,100%{opacity:.5}50%{opacity:1}}
-.ll-null{font-size:12px;font-weight:700;color:var(--red);padding:8px 12px;border:1.5px dashed var(--red);border-radius:8px}
+.ll-node{display:flex;align-items:center}
+.ll-node-box{
+    width:72px;height:62px;border-radius:14px;border:2.5px solid var(--ink);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font:800 20px/1 var(--f-display);color:#fff;
+    box-shadow:4px 4px 0 var(--shadow);transition:all .2s ease;cursor:pointer;position:relative;
+}
+.ll-node-box:hover{transform:translate(1px,1px);box-shadow:3px 3px 0 var(--shadow)}
+.ll-node-box.highlight{box-shadow:0 0 0 4px var(--yellow),4px 4px 0 var(--shadow);transform:scale(1.06)}
+.ll-node-box.found{box-shadow:0 0 0 4px var(--ok),4px 4px 0 var(--shadow);transform:scale(1.06)}
+.ll-node-box .node-label{
+    position:absolute;top:-20px;white-space:nowrap;
+    font:700 10px/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;
+    background:var(--yellow);color:#1D2433;border:2px solid var(--ink);border-radius:6px;
+    padding:3px 7px 2px;box-shadow:2px 2px 0 var(--shadow);
+}
+.ll-arrow{font:800 22px/1 var(--f-display);color:var(--teal);margin:0 6px}
+.ll-null{font:700 13px/1 var(--f-display);color:var(--red);padding:10px 14px;border:2.5px dashed var(--red);border-radius:10px}
 
-/* ========== BST VIZ ========== */
-.bst-canvas{width:100%;height:100%}
-
-/* ========== GRAPH VIZ ========== */
-.graph-canvas{width:100%;height:100%;cursor:grab}
-.graph-canvas:active{cursor:grabbing}
+/* ========== BST / GRAPH canvas ========== */
+.bst-canvas,.graph-canvas{width:100%;height:100%}
 
 /* TOAST */
-.toast{position:fixed;bottom:20px;right:20px;background:var(--bg2);border:1.5px solid var(--green);color:var(--green);padding:12px 24px;border-radius:16px;font-size:14px;font-weight:600;z-index:999;opacity:0;transform:translateY(20px) scale(0.9);transition:all .4s cubic-bezier(.34,1.56,.64,1);pointer-events:none;box-shadow:0 8px 24px rgba(52,211,153,0.2);font-family:inherit}
-.toast.show{opacity:1;transform:translateY(0) scale(1)}
+.toast{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--card);border:2.5px solid var(--ink);color:var(--ink);
+    padding:12px 24px;border-radius:14px;font:600 15px/1 var(--f-body);
+    z-index:999;opacity:0;transition:all .3s ease;pointer-events:none;
+    box-shadow:5px 5px 0 var(--shadow);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* CONFETTI */
 .confetti{position:fixed;pointer-events:none;z-index:1000}
-.confetti-piece{position:absolute;width:8px;height:8px;border-radius:2px;animation:confettiFall 1.5s ease-out forwards}
-@keyframes confettiFall{0%{transform:translateY(0) rotate(0) scale(1);opacity:1}100%{transform:translateY(200px) rotate(720deg) scale(0);opacity:0}}
+.confetti-piece{position:absolute;border-radius:2px;animation:confettiFall 1.8s ease-out forwards}
+@keyframes confettiFall{0%{transform:translateY(0) rotate(0) scale(1);opacity:1}100%{transform:translateY(250px) rotate(720deg) scale(0);opacity:0}}
 
 /* EMPTY STATE */
-.empty-state{text-align:center;color:var(--muted);padding:40px}
-.empty-state .empty-emoji{font-size:48px;margin-bottom:12px}
-.empty-state .empty-text{font-size:16px;font-weight:600}
-.empty-state .empty-hint{font-size:13px;margin-top:6px}
+.empty-state{text-align:center;padding:40px}
+.empty-state .empty-emoji{font-size:64px;margin-bottom:12px}
+.empty-state .empty-text{font:800 24px/1 var(--f-display);color:var(--ink)}
+.empty-state .empty-hint{font:400 22px/1.3 var(--f-hand);color:var(--red);margin-top:10px;transform:rotate(-1.5deg)}
+
+/* MASCOT */
+.mascot-bubble{
+    display:flex;align-items:flex-start;gap:10px;padding:10px 14px;
+    background:var(--p1);border:2.5px solid var(--ink);border-radius:18px;
+    box-shadow:4px 4px 0 var(--shadow);margin-bottom:12px;
+}
+.mascot-face{font-size:36px;flex-shrink:0;line-height:1}
+.mascot-msg{font:400 17px/1.4 var(--f-hand);color:var(--ink)}
+.mascot-msg b{color:var(--red)}
+
+/* STAR RATING */
+.star-result{
+    text-align:center;padding:16px;margin-bottom:12px;
+    background:var(--p1);border:2.5px solid var(--ink);border-radius:18px;
+    box-shadow:4px 4px 0 var(--shadow);animation:starPop .5s cubic-bezier(.34,1.56,.64,1);
+}
+.star-result .stars{font-size:36px;letter-spacing:6px;line-height:1.2}
+.star-result .star-msg{font:400 20px/1.3 var(--f-hand);color:var(--red);margin-top:6px}
+@keyframes starPop{0%{transform:scale(0) rotate(-10deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+
+/* PROGRESS TROPHY */
+.progress-bar{
+    display:flex;align-items:center;gap:10px;padding:10px 14px;
+    background:var(--p3);border:2.5px solid var(--ink);border-radius:14px;
+    box-shadow:3px 3px 0 var(--shadow);margin-bottom:14px;font:600 14px/1 var(--f-body);
+}
+.progress-bar .trophy{font-size:24px}
+.progress-bar .progress-dots{display:flex;gap:6px;flex:1}
+.progress-dot{width:28px;height:28px;border-radius:50%;border:2.5px solid var(--ink);
+    display:flex;align-items:center;justify-content:center;font-size:14px;
+    background:var(--card);box-shadow:2px 2px 0 var(--shadow)}
+.progress-dot.done{background:var(--yellow);box-shadow:none;transform:translate(2px,2px)}
+.progress-text{font:600 12px/1.2 var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+
+/* ADVANCED TOGGLE */
+.adv-toggle{
+    cursor:pointer;font:600 13px/1 var(--f-body);color:var(--muted);
+    background:none;border:2px dashed var(--muted);border-radius:10px;
+    padding:6px 14px;transition:all .12s;white-space:nowrap;
+}
+.adv-toggle:hover{border-color:var(--teal);color:var(--teal)}
 
 @media(max-width:768px){
-    .sidebar{width:100%;max-height:40vh;border-right:none;border-bottom:1px solid var(--border)}
-    .app{flex-direction:column}
-    .cat-tabs{flex-wrap:wrap}
+    .sidebar{width:100%;max-height:40vh}
+    .app{flex-direction:column;padding:8px 12px}
+    .cat-tabs{gap:5px}
+    .cat-tab{padding:5px 10px;font-size:12px}
 }
 </style>
 </head>
 <body>
 
+<div class="flag"></div>
+
 <header class="header">
-    <div class="logo">DSA Playground</div>
+    <div class="logo">&#128218; <span class="hl">DSA Playground</span></div>
     <div class="header-r">
         <div class="cat-tabs" id="catTabs"></div>
-        <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">&#127769;</button>
+        <button class="icon-btn" id="volBtn" onclick="toggleVolume()" title="Sound">&#128266;</button>
+        <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Theme">&#9790;</button>
     </div>
 </header>
 
 <div class="app">
-    <aside class="sidebar" id="sidebar"></aside>
+    <aside class="sidebar sticker" id="sidebar"></aside>
     <div class="main">
-        <div class="viz-area" id="vizArea"></div>
+        <div class="viz-area sticker" id="vizArea"></div>
         <div class="playback" id="playback" style="display:none">
             <button class="step-btn" onclick="stepBack()" title="Reset">&#9198;</button>
             <button class="step-btn" onclick="stepOnce()" title="Step">&#9197;</button>
@@ -231,7 +478,7 @@ body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(
         <div class="log-panel" id="logPanel">
             <div class="log-header" onclick="document.getElementById('logPanel').classList.toggle('collapsed')">
                 <span class="log-title">Step Log</span>
-                <span style="font-size:10px;color:var(--muted)">click to toggle</span>
+                <span style="font-size:10px;color:var(--code-hi);cursor:pointer">toggle</span>
             </div>
             <div id="logBody"></div>
         </div>
@@ -241,1236 +488,368 @@ body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(
 <div class="toast" id="toast"></div>
 
 <script>
-// ============ GLOBALS ============
-var COLORS = ['#38bdf8','#818cf8','#34d399','#fb923c','#f472b6','#a78bfa','#f87171','#fbbf24','#2dd4bf','#e879f9'];
+var COLORS = ['#0F766E','#2563EB','#D7263D','#B45309','#DB2777','#7C3AED','#15803D','#FFC72C','#0EA5E9','#E879F9'];
 var EMOJIS = ['&#127912;','&#9889;','&#127775;','&#127918;','&#128142;','&#127752;','&#128293;','&#128640;','&#129412;','&#127800;'];
 
-var categories = [
+// Themed emojis per DSA
+// Ordered by real-world height: ant → bug → mouse → chick → rabbit → cat → dog → deer → horse → camel → giraffe → elephant
+var SORT_ANIMALS = ['&#128028;','&#128027;','&#128045;','&#128035;','&#128048;','&#128049;','&#128054;','&#129420;','&#128014;','&#128043;','&#129426;','&#128024;'];
+var STACK_FOOD = ['&#129374;','&#127854;','&#127849;','&#127856;','&#129473;','&#127846;','&#127848;','&#127829;']; // waffle,pancake,donut,cookie,cupcake,cake,icecream,pizza
+var QUEUE_ANIMALS = ['&#128054;','&#128049;','&#128048;','&#128059;','&#128060;','&#129418;','&#128056;','&#129409;','&#128053;','&#127803;']; // dog,cat,bunny,bear,panda,dino,frog,lion,monkey,flower
+var ARRAY_ITEMS = ['&#128218;','&#127934;','&#9917;','&#127912;','&#127922;','&#128142;','&#127873;','&#128640;','&#127775;','&#128171;','&#127800;','&#9889;']; // book,bat,soccer,art,dice,gem,gift,rocket,star,100,flower,zap
+var LL_WAGONS = ['&#128642;','&#128643;','&#128643;','&#128643;','&#128643;','&#128643;','&#128643;','&#128643;','&#128643;','&#128643;']; // locomotive + carriages
+var BST_BIRDS = ['&#128038;','&#129413;','&#129417;','&#128037;','&#129412;','&#128039;','&#128036;','&#129414;']; // various birds
+var GRAPH_HOUSES = ['&#127968;','&#127970;','&#127971;','&#127976;','&#9962;','&#127978;','&#128726;','&#9981;']; // houses and buildings
+
+function getSortAnimal(val, maxVal) {
+    var idx = Math.floor((val / maxVal) * (SORT_ANIMALS.length - 1));
+    return SORT_ANIMALS[Math.min(idx, SORT_ANIMALS.length - 1)];
+}
+function getAnimalSize(val, maxVal) {
+    // 14px for smallest, 30px for largest
+    return Math.round(14 + (val / maxVal) * 16);
+}
+
+var basicCats = [
+    {id:'array', name:'Array', emoji:'&#128221;'},
     {id:'sorting', name:'Sorting', emoji:'&#128202;'},
     {id:'stack', name:'Stack', emoji:'&#128230;'},
-    {id:'queue', name:'Queue', emoji:'&#128259;'},
+    {id:'queue', name:'Queue', emoji:'&#128259;'}
+];
+var advCats = [
     {id:'linkedlist', name:'Linked List', emoji:'&#128279;'},
     {id:'bst', name:'BST', emoji:'&#127794;'},
     {id:'graph', name:'Graph', emoji:'&#128376;'}
 ];
+var showAdvanced = false;
 var currentCat = 'sorting';
-var animTimer = null;
-var isPlaying = false;
-var speed = 5;
-var stepQueue = [];
-var stepIndex = 0;
+var animTimer = null, isPlaying = false, speed = 5, soundOn = true;
+var stepQueue = [], stepIndex = 0;
+var triedAlgos = {};
+var MASCOT_TIPS = {
+    sorting: '&#129302; Hi! Pick a sorting method and hit Sort to watch me organise these bars!',
+    stack: '&#129302; A stack is like a pile of books \u2014 you can only take from the top!',
+    queue: '&#129302; A queue is like a line at the ice cream shop \u2014 first in line gets served first!',
+    linkedlist: '&#129302; Each box points to the next one, like a treasure hunt with clues!',
+    bst: '&#129302; This tree keeps numbers organised \u2014 smaller left, bigger right!',
+    graph: '&#129302; Nodes connected by paths \u2014 like a map of your neighbourhood!'
+};
 
-// ============ CATEGORY TABS ============
 function renderCatTabs() {
     var h = '';
-    categories.forEach(function(c) {
+    basicCats.forEach(function(c) {
         h += '<button class="cat-tab' + (currentCat===c.id?' active':'') + '" onclick="switchCategory(\'' + c.id + '\')">' + c.emoji + ' ' + c.name + '</button>';
     });
+    if (showAdvanced) {
+        advCats.forEach(function(c) {
+            h += '<button class="cat-tab' + (currentCat===c.id?' active':'') + '" onclick="switchCategory(\'' + c.id + '\')">' + c.emoji + ' ' + c.name + '</button>';
+        });
+        h += '<button class="adv-toggle" onclick="toggleAdvanced()">&#128274; Hide Advanced</button>';
+    } else {
+        h += '<button class="adv-toggle" onclick="toggleAdvanced()">&#128273; Advanced</button>';
+    }
     document.getElementById('catTabs').innerHTML = h;
 }
-
-function switchCategory(id) {
-    currentCat = id;
-    stopPlay();
-    stepQueue = [];
-    stepIndex = 0;
-    clearLog();
+function toggleAdvanced() {
+    showAdvanced = !showAdvanced;
+    if (!showAdvanced && advCats.some(function(c){return c.id===currentCat})) {
+        currentCat = 'sorting';
+        renderSidebar(); renderViz(); updatePlaybackVisibility();
+    }
     renderCatTabs();
-    renderSidebar();
-    renderViz();
-    updatePlaybackVisibility();
-    playSound(600, 0.06);
+    playSound(700, .06);
 }
-
+function switchCategory(id) {
+    currentCat = id; stopPlay(); stepQueue = []; stepIndex = 0; clearLog();
+    renderCatTabs(); renderSidebar(); renderViz(); updatePlaybackVisibility(); playSound(600,.06);
+}
 function updatePlaybackVisibility() {
-    document.getElementById('playback').style.display = (currentCat === 'sorting' || currentCat === 'bst' || currentCat === 'graph') ? 'flex' : 'none';
+    document.getElementById('playback').style.display = (currentCat==='sorting'||currentCat==='bst'||currentCat==='graph') ? 'flex' : 'none';
 }
 
-// ============ SORTING STATE ============
-var sortState = {
-    algo: 'bubble',
-    array: [],
-    size: 20,
-    states: [], // bar-class per element
-    comparisons: 0,
-    swaps: 0,
-    sorted: false
+// ============ SORTING ============
+var sortState = {algo:'bubble',array:[],size:20,states:[],comparisons:0,swaps:0,sorted:false};
+var sortNarration = '';
+
+var SORT_NARRATIONS = {
+    bubble: {
+        compare: function(i,j,a){return '<span class="step-label">Comparing</span> Is '+a[i]+' > '+a[j]+'? Checking if this bubble needs to float up...'},
+        swap: function(i,j,a){return '<span class="step-label swap">Swap!</span> '+a[i]+' was bigger \u2014 it bubbles up one spot to the right.'},
+        sorted: function(idx,a){return '<span class="step-label done">Settled!</span> '+a[idx]+' has bubbled all the way to its final position.'},
+        done: function(){return '<span class="step-label done">Done!</span> All bubbles have risen to the surface. Array is sorted!'}
+    },
+    selection: {
+        compare: function(i,j,a){return '<span class="step-label">Scanning</span> Is '+a[j]+' smaller than current minimum '+a[i]+'? Searching for the smallest...'},
+        swap: function(i,j,a){return '<span class="step-label swap">Selected!</span> Found the minimum \u2014 swapping it into position '+i+'.'},
+        sorted: function(idx,a){return '<span class="step-label done">Placed!</span> Position '+idx+' is locked in with value '+a[idx]+'.'},
+        done: function(){return '<span class="step-label done">Done!</span> Every position has its selected minimum. Sorted!'}
+    },
+    insertion: {
+        compare: function(i,j,a){return '<span class="step-label">Sliding</span> Is '+a[i]+' bigger than the card we\u2019re inserting? Shifting right to make room...'},
+        swap: function(i,j,a){return '<span class="step-label swap">Shift!</span> Moving '+a[i]+' one spot right to open up the insertion point.'},
+        active: function(idx,a){return '<span class="step-label">Pick up</span> Picked up card '+a[idx]+' \u2014 now finding where to insert it among the sorted cards.'},
+        sorted: function(idx,a){return '<span class="step-label done">Inserted!</span> Card placed at position '+idx+'.'},
+        done: function(){return '<span class="step-label done">Done!</span> Every card has been inserted into its right spot. Sorted!'}
+    },
+    merge: {
+        compare: function(i,j,a){return '<span class="step-label">Merging</span> Comparing '+a[i]+' vs '+a[j]+' \u2014 picking the smaller one to place next in the merged result.'},
+        swap: function(i,j,a){return '<span class="step-label swap">Place!</span> Placing value into position '+i[0]+' of the merged half.'},
+        sorted: function(idx,a){return '<span class="step-label done">Merged!</span> This section is now sorted.'},
+        done: function(){return '<span class="step-label done">Done!</span> All halves merged back together like a zipper. Sorted!'}
+    },
+    quick: {
+        compare: function(i,j,a){return '<span class="step-label">Partition</span> Is '+a[i]+' < pivot '+a[j]+'? Deciding which side of the pivot it goes.'},
+        swap: function(i,j,a){return '<span class="step-label swap">Swap!</span> Moving value to the correct side of the pivot.'},
+        pivot: function(idx,a){return '<span class="step-label pivot">Pivot!</span> Chose '+a[idx]+' as the pivot \u2014 everything smaller goes left, bigger goes right.'},
+        sorted: function(idx,a){return '<span class="step-label done">Locked!</span> Pivot '+a[idx]+' is now in its final position.'},
+        done: function(){return '<span class="step-label done">Done!</span> All pivots found their home. Quick and done!'}
+    }
 };
 
 var SORT_ALGOS = {
-    bubble: {name:'Bubble Sort', best:'O(n)', avg:'O(n2)', worst:'O(n2)', space:'O(1)', desc:'Repeatedly swaps adjacent elements if they are in the wrong order.'},
-    selection: {name:'Selection Sort', best:'O(n2)', avg:'O(n2)', worst:'O(n2)', space:'O(1)', desc:'Finds the minimum element and places it at the beginning.'},
-    insertion: {name:'Insertion Sort', best:'O(n)', avg:'O(n2)', worst:'O(n2)', space:'O(1)', desc:'Builds sorted array one item at a time by inserting each element in its correct position.'},
-    merge: {name:'Merge Sort', best:'O(n log n)', avg:'O(n log n)', worst:'O(n log n)', space:'O(n)', desc:'Divides array in half, sorts each half, then merges them back together.'},
-    quick: {name:'Quick Sort', best:'O(n log n)', avg:'O(n log n)', worst:'O(n2)', space:'O(log n)', desc:'Picks a pivot element and partitions the array around it.'}
+    bubble:{name:'Bubble Sort',best:'O(n)',avg:'O(n\u00B2)',worst:'O(n\u00B2)',space:'O(1)',why:'Called "Bubble" because bigger values slowly float up to the top, like air bubbles rising in water.',desc:'Compares neighbours and swaps them. After each pass, the largest unsorted value "bubbles up" to its correct position at the end.',example:'\u{1F3EB} Like a teacher sorting students by height in a line \u2014 compare two neighbours, swap if wrong, repeat until the tallest has "bubbled" to the end.'},
+    selection:{name:'Selection Sort',best:'O(n\u00B2)',avg:'O(n\u00B2)',worst:'O(n\u00B2)',space:'O(1)',why:'Called "Selection" because each round you scan and SELECT the smallest item, then place it next.',desc:'Looks through the entire unsorted part, selects the minimum, and swaps it into position. Repeat until done.',example:'\u{1F34E} Like picking apples at a market \u2014 you scan all the apples, pick the best one, put it in your bag, then scan again for the next best.'},
+    insertion:{name:'Insertion Sort',best:'O(n)',avg:'O(n\u00B2)',worst:'O(n\u00B2)',space:'O(1)',why:'Called "Insertion" because you pick up each card and INSERT it into the right spot among the already-sorted cards.',desc:'Like sorting cards in your hand \u2014 pick the next card, slide the bigger ones right, and insert it where it fits.',example:'\u{1F0CF} Like sorting playing cards \u2014 you pick up one card at a time and slide it into the right position among the cards you already hold.'},
+    merge:{name:'Merge Sort',best:'O(n log n)',avg:'O(n log n)',worst:'O(n log n)',space:'O(n)',why:'Called "Merge" because the key step is MERGING two already-sorted halves into one sorted whole.',desc:'Split the array in half, sort each half recursively, then merge the two sorted halves back together like a zipper.',example:'\u{1F4DA} Like two friends each sorting half a deck of exam papers, then combining them \u2014 each takes from the top of their pile, placing the smaller one first.'},
+    quick:{name:'Quick Sort',best:'O(n log n)',avg:'O(n log n)',worst:'O(n\u00B2)',space:'O(log n)',why:'Called "Quick" because it is genuinely the fastest general-purpose sort in practice \u2014 the name is the flex.',desc:'Pick a pivot element. Everything smaller goes left, everything bigger goes right. Recurse on both sides. Done!',example:'\u{1F4E6} Like sorting mail at a post office \u2014 pick a divider (say letter M), throw A-L in the left bin, N-Z in the right bin, then sort each bin the same way.'}
 };
 
-function generateArray() {
-    sortState.array = [];
-    sortState.states = [];
-    for (var i = 0; i < sortState.size; i++) {
-        sortState.array.push(Math.floor(Math.random() * 90) + 10);
-        sortState.states.push('');
-    }
-    sortState.comparisons = 0;
-    sortState.swaps = 0;
-    sortState.sorted = false;
-    stepQueue = [];
-    stepIndex = 0;
-    stopPlay();
-    clearLog();
-}
+function generateArray(){sortState.array=[];sortState.states=[];for(var i=0;i<sortState.size;i++){sortState.array.push(Math.floor(Math.random()*90)+10);sortState.states.push('')}sortState.comparisons=0;sortState.swaps=0;sortState.sorted=false;stepQueue=[];stepIndex=0;sortNarration='';stopPlay();clearLog()}
+function generateSortSteps(){var a=sortState.array.slice();stepQueue=[];stepIndex=0;if(sortState.algo==='bubble')bubbleS(a);else if(sortState.algo==='selection')selectionS(a);else if(sortState.algo==='insertion')insertionS(a);else if(sortState.algo==='merge')mergeS(a,0,a.length-1);else if(sortState.algo==='quick')quickS(a,0,a.length-1);stepQueue.push({type:'done',array:a.slice()})}
+function bubbleS(a){var n=a.length;for(var i=0;i<n-1;i++){for(var j=0;j<n-i-1;j++){stepQueue.push({type:'compare',indices:[j,j+1],array:a.slice()});if(a[j]>a[j+1]){var t=a[j];a[j]=a[j+1];a[j+1]=t;stepQueue.push({type:'swap',indices:[j,j+1],array:a.slice()})}}stepQueue.push({type:'sorted',index:n-i-1,array:a.slice()})}stepQueue.push({type:'sorted',index:0,array:a.slice()})}
+function selectionS(a){var n=a.length;for(var i=0;i<n-1;i++){var m=i;for(var j=i+1;j<n;j++){stepQueue.push({type:'compare',indices:[m,j],array:a.slice()});if(a[j]<a[m])m=j}if(m!==i){var t=a[i];a[i]=a[m];a[m]=t;stepQueue.push({type:'swap',indices:[i,m],array:a.slice()})}stepQueue.push({type:'sorted',index:i,array:a.slice()})}stepQueue.push({type:'sorted',index:n-1,array:a.slice()})}
+function insertionS(a){var n=a.length;for(var i=1;i<n;i++){var k=a[i],j=i-1;stepQueue.push({type:'active',index:i,array:a.slice()});while(j>=0&&a[j]>k){stepQueue.push({type:'compare',indices:[j,j+1],array:a.slice()});a[j+1]=a[j];stepQueue.push({type:'swap',indices:[j,j+1],array:a.slice()});j--}a[j+1]=k;stepQueue.push({type:'insert',index:j+1,array:a.slice()})}}
+function mergeS(a,l,r){if(l>=r)return;var m=Math.floor((l+r)/2);mergeS(a,l,m);mergeS(a,m+1,r);var L=a.slice(l,m+1),R=a.slice(m+1,r+1),i=0,j=0,k=l;while(i<L.length&&j<R.length){stepQueue.push({type:'compare',indices:[l+i,m+1+j],array:a.slice()});if(L[i]<=R[j]){a[k]=L[i];i++}else{a[k]=R[j];j++}stepQueue.push({type:'swap',indices:[k],array:a.slice()});k++}while(i<L.length){a[k]=L[i];stepQueue.push({type:'swap',indices:[k],array:a.slice()});i++;k++}while(j<R.length){a[k]=R[j];stepQueue.push({type:'swap',indices:[k],array:a.slice()});j++;k++}}
+function quickS(a,lo,hi){if(lo>=hi)return;var p=a[hi],i=lo-1;stepQueue.push({type:'pivot',index:hi,array:a.slice()});for(var j=lo;j<hi;j++){stepQueue.push({type:'compare',indices:[j,hi],array:a.slice()});if(a[j]<p){i++;var t=a[i];a[i]=a[j];a[j]=t;stepQueue.push({type:'swap',indices:[i,j],array:a.slice()})}}var t2=a[i+1];a[i+1]=a[hi];a[hi]=t2;stepQueue.push({type:'swap',indices:[i+1,hi],array:a.slice()});stepQueue.push({type:'sorted',index:i+1,array:a.slice()});var px=i+1;quickS(a,lo,px-1);quickS(a,px+1,hi)}
 
-// Generate sort steps (non-destructive, records all steps)
-function generateSortSteps() {
-    var arr = sortState.array.slice();
-    stepQueue = [];
-    stepIndex = 0;
+// ============ ARRAY ============
+var arrState={items:[],maxSize:12,highlightIdx:-1,foundIdx:-1,removingIdx:-1,insertingIdx:-1};
 
-    if (sortState.algo === 'bubble') bubbleSortSteps(arr);
-    else if (sortState.algo === 'selection') selectionSortSteps(arr);
-    else if (sortState.algo === 'insertion') insertionSortSteps(arr);
-    else if (sortState.algo === 'merge') mergeSortSteps(arr, 0, arr.length - 1);
-    else if (sortState.algo === 'quick') quickSortSteps(arr, 0, arr.length - 1);
+// ============ STACK / QUEUE / LL ============
+var stackState={items:[],maxSize:8};
+var queueState={items:[],maxSize:10};
+var llState={nodes:[],highlightIdx:-1,foundIdx:-1};
 
-    stepQueue.push({type:'done', array:arr.slice()});
-}
+// ============ BST ============
+var bstState={root:null,highlightPath:[],foundNode:null};
+function BSTNode(v){this.val=v;this.left=null;this.right=null}
+function bstInsert(n,v){bstState.highlightPath=[];return bstIns(n,v)}
+function bstIns(n,v){if(!n)return new BSTNode(v);bstState.highlightPath.push(n.val);if(v<n.val)n.left=bstIns(n.left,v);else if(v>n.val)n.right=bstIns(n.right,v);return n}
+function bstSearch(n,v){bstState.highlightPath=[];bstState.foundNode=null;bstSrch(n,v)}
+function bstSrch(n,v){if(!n)return;bstState.highlightPath.push(n.val);if(v===n.val){bstState.foundNode=n;return}if(v<n.val)bstSrch(n.left,v);else bstSrch(n.right,v)}
+function bstTraversal(n,t){var r=[];if(t==='inorder')bstIn(n,r);else if(t==='preorder')bstPre(n,r);else bstPost(n,r);return r}
+function bstIn(n,r){if(!n)return;bstIn(n.left,r);r.push(n.val);bstIn(n.right,r)}
+function bstPre(n,r){if(!n)return;r.push(n.val);bstPre(n.left,r);bstPre(n.right,r)}
+function bstPost(n,r){if(!n)return;bstPost(n.left,r);bstPost(n.right,r);r.push(n.val)}
+function bstDel(n,v){if(!n)return null;if(v<n.val)n.left=bstDel(n.left,v);else if(v>n.val)n.right=bstDel(n.right,v);else{if(!n.left)return n.right;if(!n.right)return n.left;var s=n.right;while(s.left)s=s.left;n.val=s.val;n.right=bstDel(n.right,s.val)}return n}
+function bstCount(n){return n?1+bstCount(n.left)+bstCount(n.right):0}
+function bstHeight(n){return n?1+Math.max(bstHeight(n.left),bstHeight(n.right)):0}
 
-function bubbleSortSteps(arr) {
-    var n = arr.length;
-    for (var i = 0; i < n-1; i++) {
-        for (var j = 0; j < n-i-1; j++) {
-            stepQueue.push({type:'compare', indices:[j, j+1], array:arr.slice()});
-            if (arr[j] > arr[j+1]) {
-                var tmp = arr[j]; arr[j] = arr[j+1]; arr[j+1] = tmp;
-                stepQueue.push({type:'swap', indices:[j, j+1], array:arr.slice()});
-            }
-        }
-        stepQueue.push({type:'sorted', index:n-i-1, array:arr.slice()});
-    }
-    stepQueue.push({type:'sorted', index:0, array:arr.slice()});
-}
-
-function selectionSortSteps(arr) {
-    var n = arr.length;
-    for (var i = 0; i < n-1; i++) {
-        var minIdx = i;
-        for (var j = i+1; j < n; j++) {
-            stepQueue.push({type:'compare', indices:[minIdx, j], array:arr.slice()});
-            if (arr[j] < arr[minIdx]) minIdx = j;
-        }
-        if (minIdx !== i) {
-            var tmp = arr[i]; arr[i] = arr[minIdx]; arr[minIdx] = tmp;
-            stepQueue.push({type:'swap', indices:[i, minIdx], array:arr.slice()});
-        }
-        stepQueue.push({type:'sorted', index:i, array:arr.slice()});
-    }
-    stepQueue.push({type:'sorted', index:n-1, array:arr.slice()});
-}
-
-function insertionSortSteps(arr) {
-    var n = arr.length;
-    for (var i = 1; i < n; i++) {
-        var key = arr[i];
-        var j = i - 1;
-        stepQueue.push({type:'active', index:i, array:arr.slice()});
-        while (j >= 0 && arr[j] > key) {
-            stepQueue.push({type:'compare', indices:[j, j+1], array:arr.slice()});
-            arr[j+1] = arr[j];
-            stepQueue.push({type:'swap', indices:[j, j+1], array:arr.slice()});
-            j--;
-        }
-        arr[j+1] = key;
-        stepQueue.push({type:'insert', index:j+1, array:arr.slice()});
-    }
-}
-
-function mergeSortSteps(arr, l, r) {
-    if (l >= r) return;
-    var m = Math.floor((l+r)/2);
-    mergeSortSteps(arr, l, m);
-    mergeSortSteps(arr, m+1, r);
-    mergeSteps(arr, l, m, r);
-}
-
-function mergeSteps(arr, l, m, r) {
-    var left = arr.slice(l, m+1);
-    var right = arr.slice(m+1, r+1);
-    var i=0, j=0, k=l;
-    while (i < left.length && j < right.length) {
-        stepQueue.push({type:'compare', indices:[l+i, m+1+j], array:arr.slice()});
-        if (left[i] <= right[j]) { arr[k] = left[i]; i++; }
-        else { arr[k] = right[j]; j++; }
-        stepQueue.push({type:'swap', indices:[k], array:arr.slice()});
-        k++;
-    }
-    while (i < left.length) { arr[k] = left[i]; stepQueue.push({type:'swap', indices:[k], array:arr.slice()}); i++; k++; }
-    while (j < right.length) { arr[k] = right[j]; stepQueue.push({type:'swap', indices:[k], array:arr.slice()}); j++; k++; }
-}
-
-function quickSortSteps(arr, lo, hi) {
-    if (lo >= hi) return;
-    var pivotIdx = partitionSteps(arr, lo, hi);
-    quickSortSteps(arr, lo, pivotIdx - 1);
-    quickSortSteps(arr, pivotIdx + 1, hi);
-}
-
-function partitionSteps(arr, lo, hi) {
-    var pivot = arr[hi];
-    stepQueue.push({type:'pivot', index:hi, array:arr.slice()});
-    var i = lo - 1;
-    for (var j = lo; j < hi; j++) {
-        stepQueue.push({type:'compare', indices:[j, hi], array:arr.slice()});
-        if (arr[j] < pivot) {
-            i++;
-            var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
-            stepQueue.push({type:'swap', indices:[i, j], array:arr.slice()});
-        }
-    }
-    var tmp2 = arr[i+1]; arr[i+1] = arr[hi]; arr[hi] = tmp2;
-    stepQueue.push({type:'swap', indices:[i+1, hi], array:arr.slice()});
-    stepQueue.push({type:'sorted', index:i+1, array:arr.slice()});
-    return i + 1;
-}
-
-// ============ STACK STATE ============
-var stackState = {
-    items: [],
-    maxSize: 8
-};
-
-// ============ QUEUE STATE ============
-var queueState = {
-    items: [],
-    maxSize: 10
-};
-
-// ============ LINKED LIST STATE ============
-var llState = {
-    nodes: [],
-    highlightIdx: -1,
-    foundIdx: -1
-};
-
-// ============ BST STATE ============
-var bstState = {
-    root: null,
-    highlightPath: [],
-    foundNode: null
-};
-
-function BSTNode(val) {
-    this.val = val;
-    this.left = null;
-    this.right = null;
-}
-
-function bstInsert(node, val) {
-    bstState.highlightPath = [];
-    return bstInsertHelper(node, val);
-}
-function bstInsertHelper(node, val) {
-    if (!node) return new BSTNode(val);
-    bstState.highlightPath.push(node.val);
-    if (val < node.val) node.left = bstInsertHelper(node.left, val);
-    else if (val > node.val) node.right = bstInsertHelper(node.right, val);
-    return node;
-}
-
-function bstSearch(node, val) {
-    bstState.highlightPath = [];
-    bstState.foundNode = null;
-    bstSearchHelper(node, val);
-}
-function bstSearchHelper(node, val) {
-    if (!node) return;
-    bstState.highlightPath.push(node.val);
-    if (val === node.val) { bstState.foundNode = node; return; }
-    if (val < node.val) bstSearchHelper(node.left, val);
-    else bstSearchHelper(node.right, val);
-}
-
-function bstTraversal(node, type) {
-    var result = [];
-    if (type === 'inorder') bstInorder(node, result);
-    else if (type === 'preorder') bstPreorder(node, result);
-    else if (type === 'postorder') bstPostorder(node, result);
-    return result;
-}
-function bstInorder(n, r) { if (!n) return; bstInorder(n.left, r); r.push(n.val); bstInorder(n.right, r); }
-function bstPreorder(n, r) { if (!n) return; r.push(n.val); bstPreorder(n.left, r); bstPreorder(n.right, r); }
-function bstPostorder(n, r) { if (!n) return; bstPostorder(n.left, r); bstPostorder(n.right, r); r.push(n.val); }
-
-function bstDelete(node, val) {
-    if (!node) return null;
-    if (val < node.val) node.left = bstDelete(node.left, val);
-    else if (val > node.val) node.right = bstDelete(node.right, val);
-    else {
-        if (!node.left) return node.right;
-        if (!node.right) return node.left;
-        var succ = node.right;
-        while (succ.left) succ = succ.left;
-        node.val = succ.val;
-        node.right = bstDelete(node.right, succ.val);
-    }
-    return node;
-}
-
-// ============ GRAPH STATE ============
-var graphState = {
-    nodes: [],
-    edges: [],
-    visited: [],
-    queue: [],
-    current: -1,
-    algo: 'bfs'
-};
-
-function generateGraph() {
-    graphState.nodes = [];
-    graphState.edges = [];
-    graphState.visited = [];
-    graphState.queue = [];
-    graphState.current = -1;
-    var count = 8;
-    var cx = 300, cy = 200, r = 140;
-    for (var i = 0; i < count; i++) {
-        var angle = (2 * Math.PI * i / count) - Math.PI/2;
-        graphState.nodes.push({
-            id: i,
-            x: cx + r * Math.cos(angle) + (Math.random()-0.5)*40,
-            y: cy + r * Math.sin(angle) + (Math.random()-0.5)*40,
-            label: String(i)
-        });
-    }
-    // Random edges
-    for (var i = 0; i < count; i++) {
-        var connections = Math.floor(Math.random()*2) + 1;
-        for (var c = 0; c < connections; c++) {
-            var j = (i + Math.floor(Math.random()*(count-1)) + 1) % count;
-            if (!graphState.edges.some(function(e){return (e[0]===i&&e[1]===j)||(e[0]===j&&e[1]===i)})) {
-                graphState.edges.push([i, j]);
-            }
-        }
-    }
-    // Make sure it's connected
-    for (var i = 1; i < count; i++) {
-        if (!graphState.edges.some(function(e){return e[0]===i||e[1]===i})) {
-            graphState.edges.push([0, i]);
-        }
-    }
-}
-
-function generateGraphSteps() {
-    stepQueue = [];
-    stepIndex = 0;
-    var adj = {};
-    graphState.nodes.forEach(function(n) { adj[n.id] = []; });
-    graphState.edges.forEach(function(e) {
-        adj[e[0]].push(e[1]);
-        adj[e[1]].push(e[0]);
-    });
-
-    if (graphState.algo === 'bfs') bfsSteps(adj, 0);
-    else dfsSteps(adj, 0);
-    stepQueue.push({type:'done'});
-}
-
-function bfsSteps(adj, start) {
-    var visited = {};
-    var queue = [start];
-    visited[start] = true;
-    stepQueue.push({type:'visit', node:start, visited:Object.keys(visited).map(Number), queue:queue.slice()});
-    while (queue.length) {
-        var node = queue.shift();
-        stepQueue.push({type:'process', node:node, visited:Object.keys(visited).map(Number), queue:queue.slice()});
-        adj[node].sort().forEach(function(nb) {
-            if (!visited[nb]) {
-                visited[nb] = true;
-                queue.push(nb);
-                stepQueue.push({type:'visit', node:nb, visited:Object.keys(visited).map(Number), queue:queue.slice()});
-            }
-        });
-    }
-}
-
-function dfsSteps(adj, start) {
-    var visited = {};
-    var stack = [start];
-    while (stack.length) {
-        var node = stack.pop();
-        if (visited[node]) continue;
-        visited[node] = true;
-        stepQueue.push({type:'process', node:node, visited:Object.keys(visited).map(Number), stack:stack.slice()});
-        adj[node].sort().reverse().forEach(function(nb) {
-            if (!visited[nb]) {
-                stack.push(nb);
-                stepQueue.push({type:'visit', node:nb, visited:Object.keys(visited).map(Number), stack:stack.slice()});
-            }
-        });
-    }
-}
+// ============ GRAPH ============
+var graphState={nodes:[],edges:[],visited:[],current:-1,algo:'bfs'};
+function generateGraph(){graphState.nodes=[];graphState.edges=[];graphState.visited=[];graphState.current=-1;var c=8,cx=300,cy=200,r=140;for(var i=0;i<c;i++){var a=(2*Math.PI*i/c)-Math.PI/2;graphState.nodes.push({id:i,x:cx+r*Math.cos(a)+(Math.random()-.5)*40,y:cy+r*Math.sin(a)+(Math.random()-.5)*40,label:String(i)})}for(var i=0;i<c;i++){var cn=Math.floor(Math.random()*2)+1;for(var k=0;k<cn;k++){var j=(i+Math.floor(Math.random()*(c-1))+1)%c;if(!graphState.edges.some(function(e){return(e[0]===i&&e[1]===j)||(e[0]===j&&e[1]===i)}))graphState.edges.push([i,j])}}for(var i=1;i<c;i++){if(!graphState.edges.some(function(e){return e[0]===i||e[1]===i}))graphState.edges.push([0,i])}}
+function generateGraphSteps(){stepQueue=[];stepIndex=0;var adj={};graphState.nodes.forEach(function(n){adj[n.id]=[]});graphState.edges.forEach(function(e){adj[e[0]].push(e[1]);adj[e[1]].push(e[0])});if(graphState.algo==='bfs')bfsS(adj,0);else dfsS(adj,0);stepQueue.push({type:'done'})}
+function bfsS(adj,s){var v={},q=[s];v[s]=true;stepQueue.push({type:'visit',node:s,visited:Object.keys(v).map(Number),queue:q.slice()});while(q.length){var n=q.shift();stepQueue.push({type:'process',node:n,visited:Object.keys(v).map(Number),queue:q.slice()});adj[n].sort().forEach(function(nb){if(!v[nb]){v[nb]=true;q.push(nb);stepQueue.push({type:'visit',node:nb,visited:Object.keys(v).map(Number),queue:q.slice()})}})}}
+function dfsS(adj,s){var v={},st=[s];while(st.length){var n=st.pop();if(v[n])continue;v[n]=true;stepQueue.push({type:'process',node:n,visited:Object.keys(v).map(Number),stack:st.slice()});adj[n].sort().reverse().forEach(function(nb){if(!v[nb]){st.push(nb);stepQueue.push({type:'visit',node:nb,visited:Object.keys(v).map(Number),stack:st.slice()})}})}}
 
 // ============ RENDER SIDEBAR ============
-function renderSidebar() {
-    var h = '';
-    if (currentCat === 'sorting') h = renderSortSidebar();
-    else if (currentCat === 'stack') h = renderStackSidebar();
-    else if (currentCat === 'queue') h = renderQueueSidebar();
-    else if (currentCat === 'linkedlist') h = renderLLSidebar();
-    else if (currentCat === 'bst') h = renderBSTSidebar();
-    else if (currentCat === 'graph') h = renderGraphSidebar();
-    document.getElementById('sidebar').innerHTML = h;
-}
+function renderSidebar(){var h='';if(currentCat==='array')h=renderArraySB();else if(currentCat==='sorting')h=renderSortSB();else if(currentCat==='stack')h=renderStackSB();else if(currentCat==='queue')h=renderQueueSB();else if(currentCat==='linkedlist')h=renderLLSB();else if(currentCat==='bst')h=renderBSTSB();else if(currentCat==='graph')h=renderGraphSB();document.getElementById('sidebar').innerHTML=h}
 
-function renderSortSidebar() {
-    var algo = SORT_ALGOS[sortState.algo];
-    var h = '';
-    h += '<div class="ctrl-group"><div class="ctrl-label">Algorithm</div><div class="ctrl-row">';
-    Object.keys(SORT_ALGOS).forEach(function(k) {
-        h += '<button class="pill' + (sortState.algo===k?' active':'') + '" onclick="setSortAlgo(\'' + k + '\')">' + SORT_ALGOS[k].name.replace(' Sort','') + '</button>';
-    });
-    h += '</div></div>';
+function renderArraySB(){var h='';
+h+='<div class="mascot-bubble"><span class="mascot-face">&#129302;</span><div class="mascot-msg">An array is like a <b>row of numbered boxes</b> \u2014 each box has a number on it (the index) so you can find things instantly!</div></div>';
+h+='<div class="info-box"><div class="info-title">&#128221; Array</div><div class="info-text">A fixed row of boxes, each with a position number (index). Super fast to read any box!</div><div class="complexity"><span>Access O(1)</span><span>Search O(n)</span><span>Insert O(n)</span></div></div>';
+h+='<div class="stats-bar"><div class="stat-card"><div class="stat-val">'+arrState.items.length+'</div><div class="stat-label">Length</div></div><div class="stat-card"><div class="stat-val">'+arrState.maxSize+'</div><div class="stat-label">Max</div></div></div>';
+h+='<div class="input-row"><input type="number" class="num-input" id="arrValInput" placeholder="Value..." onkeydown="if(event.key===\'Enter\')arrPushEnd()"></div>';
+h+='<button class="action-btn primary" onclick="arrPushEnd()">&#10145; Add to end!</button>';
+h+='<button class="action-btn accent" onclick="arrPushStart()">&#11013; Add to start!</button>';
+h+='<div class="input-row"><input type="number" class="num-input" id="arrIdxInput" placeholder="Index..." style="max-width:80px"><input type="number" class="num-input" id="arrInsVal" placeholder="Value..." style="flex:1" onkeydown="if(event.key===\'Enter\')arrInsertAt()"></div>';
+h+='<button class="action-btn orange" onclick="arrInsertAt()">&#128204; Insert at index!</button>';
+h+='<button class="action-btn danger" onclick="arrRemoveEnd()">&#10060; Remove last!</button>';
+h+='<button class="action-btn danger" onclick="arrRemoveStart()">&#10060; Remove first!</button>';
+h+='<div class="input-row"><input type="number" class="num-input" id="arrSearchInput" placeholder="Search..." onkeydown="if(event.key===\'Enter\')arrSearch()"></div>';
+h+='<button class="action-btn purple" onclick="arrSearch()">&#128270; Find it!</button>';
+h+='<div class="input-row"><input type="number" class="num-input" id="arrAccessInput" placeholder="Index..." onkeydown="if(event.key===\'Enter\')arrAccess()"></div>';
+h+='<button class="action-btn" onclick="arrAccess()">&#128064; Look at index!</button>';
+h+='<button class="action-btn plain" onclick="arrClear()">&#128465; Clear all</button>';
+return h}
 
-    h += '<div class="info-box"><div class="info-title">' + algo.name + '</div>';
-    h += '<div class="info-text">' + algo.desc + '</div>';
-    h += '<div class="complexity"><span>Best: ' + algo.best + '</span><span>Avg: ' + algo.avg + '</span><span>Space: ' + algo.space + '</span></div></div>';
+function renderSortSB(){var a=SORT_ALGOS[sortState.algo];var h='';
+// Mascot
+h+='<div class="mascot-bubble"><span class="mascot-face">&#129302;</span><div class="mascot-msg">'+getMascotMsg()+'</div></div>';
+// Progress
+var tried=Object.keys(triedAlgos).length;var total=Object.keys(SORT_ALGOS).length;
+h+='<div class="progress-bar"><span class="trophy">&#127942;</span><div class="progress-dots">';
+Object.keys(SORT_ALGOS).forEach(function(k){h+='<div class="progress-dot'+(triedAlgos[k]?' done':'')+'" title="'+SORT_ALGOS[k].name+'">'+(triedAlgos[k]?'&#9733;':'')+'</div>'});
+h+='</div><span class="progress-text">'+tried+'/'+total+'</span></div>';
+h+='<div class="ctrl-group"><div class="ctrl-label">Algorithm</div><div class="ctrl-row">';Object.keys(SORT_ALGOS).forEach(function(k){h+='<button class="pill'+(sortState.algo===k?' active':'')+'" onclick="setSortAlgo(\''+k+'\')">'+SORT_ALGOS[k].name.replace(' Sort','')+'</button>'});h+='</div></div>';
+h+='<div class="info-box"><div class="info-title">'+a.name+'</div><div class="info-text" style="color:var(--red);font-style:italic;margin-bottom:6px">'+a.why+'</div><div class="info-text" style="margin-bottom:6px">'+a.desc+'</div><div class="info-text" style="color:var(--teal);margin-bottom:8px">'+a.example+'</div><div class="complexity"><span>Best: '+a.best+'</span><span>Avg: '+a.avg+'</span><span>Space: '+a.space+'</span></div></div>';
+h+='<div class="stats-bar"><div class="stat-card"><div class="stat-val" id="compCount">'+sortState.comparisons+'</div><div class="stat-label">Compares</div></div><div class="stat-card"><div class="stat-val" id="swapCount">'+sortState.swaps+'</div><div class="stat-label">Swaps</div></div><div class="stat-card"><div class="stat-val">'+sortState.size+'</div><div class="stat-label">Size</div></div></div>';
+h+='<div class="ctrl-group"><div class="ctrl-label">Array Size</div><div class="slider-row"><input type="range" min="5" max="50" value="'+sortState.size+'" oninput="sortState.size=+this.value;generateArray();renderSidebar();renderViz()"><span class="val">'+sortState.size+'</span></div></div>';
+h+='<button class="action-btn primary" onclick="startSort()">&#9654; Sort</button>';
+h+='<button class="action-btn purple" onclick="generateArray();renderSidebar();renderViz()">&#127922; Shuffle</button>';
+h+='<div class="star-result" id="starResult" style="'+(sortState.sorted?'':'display:none')+'"></div>';
+return h}
 
-    h += '<div class="stats-bar">';
-    h += '<div class="stat-card"><div class="stat-val" id="compCount">' + sortState.comparisons + '</div><div class="stat-label">Compares</div></div>';
-    h += '<div class="stat-card"><div class="stat-val" id="swapCount">' + sortState.swaps + '</div><div class="stat-label">Swaps</div></div>';
-    h += '<div class="stat-card"><div class="stat-val">' + sortState.size + '</div><div class="stat-label">Size</div></div>';
-    h += '</div>';
+function renderStackSB(){var h='';h+='<div class="mascot-bubble"><span class="mascot-face">&#129302;</span><div class="mascot-msg">A stack is like a pile of <b>pancakes</b> \u{1F95E} \u2014 you can only add or take from the <b>top</b>! Try stacking some!</div></div>';h+='<div class="info-box"><div class="info-title">&#128230; Stack (LIFO)</div><div class="info-text">Last In, First Out. Like a stack of plates!</div><div class="complexity"><span>Push O(1)</span><span>Pop O(1)</span><span>Peek O(1)</span></div></div>';h+='<div class="stats-bar"><div class="stat-card"><div class="stat-val">'+stackState.items.length+'</div><div class="stat-label">Size</div></div><div class="stat-card"><div class="stat-val">'+(stackState.items.length?stackState.items[stackState.items.length-1].val:'-')+'</div><div class="stat-label">Top</div></div></div>';h+='<div class="input-row"><input type="number" class="num-input" id="stackInput" placeholder="Value..." onkeydown="if(event.key===\'Enter\')pushStack()"></div>';h+='<button class="action-btn primary" onclick="pushStack()">&#11014; Stack it!</button><button class="action-btn danger" onclick="popStack()">&#11015; Take it off!</button><button class="action-btn accent" onclick="peekStack()">&#128064; What\'s on top?</button><button class="action-btn plain" onclick="clearStack()">&#128465; Clear all</button>';return h}
 
-    h += '<div class="ctrl-group"><div class="ctrl-label">Array Size</div>';
-    h += '<div class="slider-row"><input type="range" min="5" max="50" value="' + sortState.size + '" oninput="sortState.size=+this.value;generateArray();renderSidebar();renderViz()"><span class="val">' + sortState.size + '</span></div></div>';
+function renderQueueSB(){var h='';h+='<div class="mascot-bubble"><span class="mascot-face">&#129302;</span><div class="mascot-msg">Animals are waiting in line! \u{1F436}\u{1F431}\u{1F430} The one who joined <b>first</b> gets served first!</div></div>';h+='<div class="info-box"><div class="info-title">&#128259; Queue (FIFO)</div><div class="info-text">First In, First Out. Like waiting in a line!</div><div class="complexity"><span>Enqueue O(1)</span><span>Dequeue O(1)</span></div></div>';h+='<div class="stats-bar"><div class="stat-card"><div class="stat-val">'+queueState.items.length+'</div><div class="stat-label">Size</div></div><div class="stat-card"><div class="stat-val">'+(queueState.items.length?queueState.items[0].val:'-')+'</div><div class="stat-label">Front</div></div><div class="stat-card"><div class="stat-val">'+(queueState.items.length?queueState.items[queueState.items.length-1].val:'-')+'</div><div class="stat-label">Rear</div></div></div>';h+='<div class="input-row"><input type="number" class="num-input" id="queueInput" placeholder="Value..." onkeydown="if(event.key===\'Enter\')enqueue()"></div>';h+='<button class="action-btn primary" onclick="enqueue()">&#10145; Join the line!</button><button class="action-btn danger" onclick="dequeue()">&#11013; Leave the line!</button><button class="action-btn accent" onclick="peekQueue()">&#128064; Who\'s first?</button><button class="action-btn plain" onclick="clearQueue()">&#128465; Clear all</button>';return h}
 
-    h += '<button class="action-btn primary" onclick="startSort()">&#9654; Sort</button>';
-    h += '<button class="action-btn purple" onclick="generateArray();renderSidebar();renderViz()">&#127922; Shuffle</button>';
-    return h;
-}
+function renderLLSB(){var h='';h+='<div class="info-box"><div class="info-title">&#128279; Singly Linked List</div><div class="info-text">Nodes connected by pointers, like a chain!</div><div class="complexity"><span>Insert O(1)*</span><span>Delete O(n)</span><span>Search O(n)</span></div></div>';h+='<div class="stats-bar"><div class="stat-card"><div class="stat-val">'+llState.nodes.length+'</div><div class="stat-label">Length</div></div><div class="stat-card"><div class="stat-val">'+(llState.nodes.length?llState.nodes[0]:'-')+'</div><div class="stat-label">Head</div></div></div>';h+='<div class="input-row"><input type="number" class="num-input" id="llInput" placeholder="Value..." onkeydown="if(event.key===\'Enter\')llInsertHead()"></div>';h+='<button class="action-btn primary" onclick="llInsertHead()">&#11014; Insert Head</button><button class="action-btn accent" onclick="llInsertTail()">&#11015; Insert Tail</button><button class="action-btn danger" onclick="llDeleteHead()">&#10060; Delete Head</button><button class="action-btn orange" onclick="llSearch()">&#128270; Search</button><button class="action-btn purple" onclick="llReverse()">&#128260; Reverse</button><button class="action-btn plain" onclick="llClear()">&#128465; Clear</button>';return h}
 
-function renderStackSidebar() {
-    var h = '';
-    h += '<div class="info-box"><div class="info-title">&#128230; Stack (LIFO)</div>';
-    h += '<div class="info-text">Last In, First Out. Elements are added and removed from the top.</div>';
-    h += '<div class="complexity"><span>Push: O(1)</span><span>Pop: O(1)</span><span>Peek: O(1)</span></div></div>';
+function renderBSTSB(){var c=bstCount(bstState.root),ht=bstHeight(bstState.root);var h='';h+='<div class="info-box"><div class="info-title">&#127794; Binary Search Tree</div><div class="info-text">Left smaller, right larger. A sorted tree!</div><div class="complexity"><span>Insert O(h)</span><span>Search O(h)</span><span>Delete O(h)</span></div></div>';h+='<div class="stats-bar"><div class="stat-card"><div class="stat-val">'+c+'</div><div class="stat-label">Nodes</div></div><div class="stat-card"><div class="stat-val">'+ht+'</div><div class="stat-label">Height</div></div></div>';h+='<div class="input-row"><input type="number" class="num-input" id="bstInput" placeholder="Value..." onkeydown="if(event.key===\'Enter\')bstInsertAction()"></div>';h+='<button class="action-btn primary" onclick="bstInsertAction()">&#10133; Insert</button><button class="action-btn orange" onclick="bstSearchAction()">&#128270; Search</button><button class="action-btn danger" onclick="bstDeleteAction()">&#10060; Delete</button>';h+='<div class="ctrl-group"><div class="ctrl-label">Traversal</div><div class="ctrl-row">';['inorder','preorder','postorder'].forEach(function(t){h+='<button class="pill" onclick="bstTraversalAction(\''+t+'\')">'+t+'</button>'});h+='</div></div>';h+='<button class="action-btn purple" onclick="bstRandomTree()">&#127922; Random Tree</button><button class="action-btn plain" onclick="bstClear()">&#128465; Clear</button>';return h}
 
-    h += '<div class="stats-bar">';
-    h += '<div class="stat-card"><div class="stat-val">' + stackState.items.length + '</div><div class="stat-label">Size</div></div>';
-    h += '<div class="stat-card"><div class="stat-val">' + (stackState.items.length ? stackState.items[stackState.items.length-1].val : '-') + '</div><div class="stat-label">Top</div></div>';
-    h += '</div>';
-
-    h += '<div class="input-row"><input type="number" class="num-input" id="stackInput" placeholder="Value" onkeydown="if(event.key===\'Enter\')pushStack()"></div>';
-    h += '<button class="action-btn primary" onclick="pushStack()">&#11014; Push</button>';
-    h += '<button class="action-btn danger" onclick="popStack()">&#11015; Pop</button>';
-    h += '<button class="action-btn accent" onclick="peekStack()">&#128065; Peek</button>';
-    h += '<button class="action-btn purple" onclick="clearStack()">&#128465; Clear</button>';
-    return h;
-}
-
-function renderQueueSidebar() {
-    var h = '';
-    h += '<div class="info-box"><div class="info-title">&#128259; Queue (FIFO)</div>';
-    h += '<div class="info-text">First In, First Out. Elements are added at the rear and removed from the front.</div>';
-    h += '<div class="complexity"><span>Enqueue: O(1)</span><span>Dequeue: O(1)</span></div></div>';
-
-    h += '<div class="stats-bar">';
-    h += '<div class="stat-card"><div class="stat-val">' + queueState.items.length + '</div><div class="stat-label">Size</div></div>';
-    h += '<div class="stat-card"><div class="stat-val">' + (queueState.items.length ? queueState.items[0].val : '-') + '</div><div class="stat-label">Front</div></div>';
-    h += '<div class="stat-card"><div class="stat-val">' + (queueState.items.length ? queueState.items[queueState.items.length-1].val : '-') + '</div><div class="stat-label">Rear</div></div>';
-    h += '</div>';
-
-    h += '<div class="input-row"><input type="number" class="num-input" id="queueInput" placeholder="Value" onkeydown="if(event.key===\'Enter\')enqueue()"></div>';
-    h += '<button class="action-btn primary" onclick="enqueue()">&#10145; Enqueue</button>';
-    h += '<button class="action-btn danger" onclick="dequeue()">&#11013; Dequeue</button>';
-    h += '<button class="action-btn accent" onclick="peekQueue()">&#128065; Peek</button>';
-    h += '<button class="action-btn purple" onclick="clearQueue()">&#128465; Clear</button>';
-    return h;
-}
-
-function renderLLSidebar() {
-    var h = '';
-    h += '<div class="info-box"><div class="info-title">&#128279; Singly Linked List</div>';
-    h += '<div class="info-text">A linear collection of nodes where each node points to the next.</div>';
-    h += '<div class="complexity"><span>Insert: O(1)*</span><span>Delete: O(n)</span><span>Search: O(n)</span></div></div>';
-
-    h += '<div class="stats-bar">';
-    h += '<div class="stat-card"><div class="stat-val">' + llState.nodes.length + '</div><div class="stat-label">Length</div></div>';
-    h += '<div class="stat-card"><div class="stat-val">' + (llState.nodes.length ? llState.nodes[0] : '-') + '</div><div class="stat-label">Head</div></div>';
-    h += '</div>';
-
-    h += '<div class="input-row"><input type="number" class="num-input" id="llInput" placeholder="Value" onkeydown="if(event.key===\'Enter\')llInsertHead()"></div>';
-    h += '<button class="action-btn primary" onclick="llInsertHead()">&#11014; Insert Head</button>';
-    h += '<button class="action-btn accent" onclick="llInsertTail()">&#11015; Insert Tail</button>';
-    h += '<button class="action-btn danger" onclick="llDeleteHead()">&#10060; Delete Head</button>';
-    h += '<button class="action-btn orange" onclick="llSearch()">&#128270; Search</button>';
-    h += '<button class="action-btn purple" onclick="llReverse()">&#128260; Reverse</button>';
-    h += '<button class="action-btn" onclick="llClear()">&#128465; Clear</button>';
-    return h;
-}
-
-function renderBSTSidebar() {
-    var count = bstCount(bstState.root);
-    var height = bstHeight(bstState.root);
-    var h = '';
-    h += '<div class="info-box"><div class="info-title">&#127794; Binary Search Tree</div>';
-    h += '<div class="info-text">A tree where left children are smaller and right children are larger than the parent.</div>';
-    h += '<div class="complexity"><span>Insert: O(h)</span><span>Search: O(h)</span><span>Delete: O(h)</span></div></div>';
-
-    h += '<div class="stats-bar">';
-    h += '<div class="stat-card"><div class="stat-val">' + count + '</div><div class="stat-label">Nodes</div></div>';
-    h += '<div class="stat-card"><div class="stat-val">' + height + '</div><div class="stat-label">Height</div></div>';
-    h += '</div>';
-
-    h += '<div class="input-row"><input type="number" class="num-input" id="bstInput" placeholder="Value" onkeydown="if(event.key===\'Enter\')bstInsertAction()"></div>';
-    h += '<button class="action-btn primary" onclick="bstInsertAction()">&#10133; Insert</button>';
-    h += '<button class="action-btn orange" onclick="bstSearchAction()">&#128270; Search</button>';
-    h += '<button class="action-btn danger" onclick="bstDeleteAction()">&#10060; Delete</button>';
-
-    h += '<div class="ctrl-group"><div class="ctrl-label">Traversal</div><div class="ctrl-row">';
-    ['inorder','preorder','postorder'].forEach(function(t) {
-        h += '<button class="pill" onclick="bstTraversalAction(\'' + t + '\')">' + t + '</button>';
-    });
-    h += '</div></div>';
-
-    h += '<button class="action-btn purple" onclick="bstRandomTree()">&#127922; Random Tree</button>';
-    h += '<button class="action-btn" onclick="bstClear()">&#128465; Clear</button>';
-    return h;
-}
-
-function renderGraphSidebar() {
-    var h = '';
-    h += '<div class="info-box"><div class="info-title">&#128376; Graph Traversal</div>';
-    h += '<div class="info-text">Explore all nodes in a graph using BFS (level-by-level) or DFS (deep-first).</div>';
-    h += '<div class="complexity"><span>BFS: O(V+E)</span><span>DFS: O(V+E)</span></div></div>';
-
-    h += '<div class="stats-bar">';
-    h += '<div class="stat-card"><div class="stat-val">' + graphState.nodes.length + '</div><div class="stat-label">Nodes</div></div>';
-    h += '<div class="stat-card"><div class="stat-val">' + graphState.edges.length + '</div><div class="stat-label">Edges</div></div>';
-    h += '</div>';
-
-    h += '<div class="ctrl-group"><div class="ctrl-label">Algorithm</div><div class="ctrl-row">';
-    h += '<button class="pill' + (graphState.algo==='bfs'?' active':'') + '" onclick="graphState.algo=\'bfs\';renderSidebar()">BFS</button>';
-    h += '<button class="pill' + (graphState.algo==='dfs'?' active':'') + '" onclick="graphState.algo=\'dfs\';renderSidebar()">DFS</button>';
-    h += '</div></div>';
-
-    h += '<button class="action-btn primary" onclick="startGraphTraversal()">&#9654; Traverse</button>';
-    h += '<button class="action-btn purple" onclick="generateGraph();renderSidebar();renderViz()">&#127922; New Graph</button>';
-    return h;
-}
-
-function bstCount(n) { return n ? 1 + bstCount(n.left) + bstCount(n.right) : 0; }
-function bstHeight(n) { return n ? 1 + Math.max(bstHeight(n.left), bstHeight(n.right)) : 0; }
+function renderGraphSB(){var h='';h+='<div class="info-box"><div class="info-title">&#128376; Graph Traversal</div><div class="info-text">Explore all nodes! BFS goes wide, DFS goes deep.</div><div class="complexity"><span>BFS O(V+E)</span><span>DFS O(V+E)</span></div></div>';h+='<div class="stats-bar"><div class="stat-card"><div class="stat-val">'+graphState.nodes.length+'</div><div class="stat-label">Nodes</div></div><div class="stat-card"><div class="stat-val">'+graphState.edges.length+'</div><div class="stat-label">Edges</div></div></div>';h+='<div class="ctrl-group"><div class="ctrl-label">Algorithm</div><div class="ctrl-row"><button class="pill'+(graphState.algo==='bfs'?' active':'')+'" onclick="graphState.algo=\'bfs\';renderSidebar()">BFS</button><button class="pill'+(graphState.algo==='dfs'?' active':'')+'" onclick="graphState.algo=\'dfs\';renderSidebar()">DFS</button></div></div>';h+='<button class="action-btn primary" onclick="startGraphTraversal()">&#9654; Traverse</button><button class="action-btn purple" onclick="generateGraph();renderSidebar();renderViz()">&#127922; New Graph</button>';return h}
 
 // ============ RENDER VIZ ============
-function renderViz() {
-    if (currentCat === 'sorting') renderSortViz();
-    else if (currentCat === 'stack') renderStackViz();
-    else if (currentCat === 'queue') renderQueueViz();
-    else if (currentCat === 'linkedlist') renderLLViz();
-    else if (currentCat === 'bst') renderBSTViz();
-    else if (currentCat === 'graph') renderGraphViz();
-}
+function renderViz(){if(currentCat==='array')renderArrayViz();else if(currentCat==='sorting')renderSortViz();else if(currentCat==='stack')renderStackViz();else if(currentCat==='queue')renderQueueViz();else if(currentCat==='linkedlist')renderLLViz();else if(currentCat==='bst')renderBSTViz();else if(currentCat==='graph')renderGraphViz()}
 
-// ===== SORT VIZ =====
-function renderSortViz() {
-    var area = document.getElementById('vizArea');
-    var maxVal = Math.max.apply(null, sortState.array);
-    var barW = Math.max(12, Math.floor((area.clientWidth - 80) / sortState.array.length) - 3);
-    var maxH = area.clientHeight - 60;
-    var h = '<div class="sort-container">';
-    sortState.array.forEach(function(val, i) {
-        var barH = Math.floor((val / maxVal) * maxH);
-        var cls = sortState.states[i] || '';
-        var color = cls === 'comparing' ? 'var(--yellow)' : cls === 'swapping' ? 'var(--pink)' : cls === 'sorted' ? 'var(--green)' : cls === 'pivot' ? 'var(--purple)' : cls === 'active' ? 'var(--accent)' : COLORS[i % COLORS.length];
-        h += '<div class="sort-bar ' + cls + '" style="width:' + barW + 'px">';
-        h += '<div class="bar-val">' + val + '</div>';
-        h += '<div class="bar-fill" style="height:' + barH + 'px;background:' + color + '"></div>';
-        h += '</div>';
+function renderArrayViz(){
+    var area=document.getElementById('vizArea');
+    if(!arrState.items.length){area.innerHTML='<div class="empty-state"><div class="empty-emoji">&#128221;</div><div class="empty-text">Array is empty!</div><div class="empty-hint">Add some numbers to fill the boxes!</div></div>';return}
+    var h='<div class="arr-container"><div class="arr-boxes">';
+    arrState.items.forEach(function(val,i){
+        var cls='';
+        if(i===arrState.highlightIdx)cls=' highlight';
+        if(i===arrState.foundIdx)cls=' found';
+        if(i===arrState.removingIdx)cls=' removing';
+        if(i===arrState.insertingIdx)cls=' inserting';
+        var itemEmoji=ARRAY_ITEMS[i%ARRAY_ITEMS.length];
+        h+='<div class="arr-cell"><div class="arr-box'+cls+'">';
+        if(i===0)h+='<span class="arr-label">First</span>';
+        if(i===arrState.items.length-1&&i>0)h+='<span class="arr-label">Last</span>';
+        h+='<span style="font-size:20px;line-height:1">'+itemEmoji+'</span><span style="font-size:16px">'+val+'</span></div><div class="arr-idx">['+i+']</div></div>';
     });
-    h += '</div>';
-    area.innerHTML = h;
+    h+='</div></div>';
+    area.innerHTML=h;
 }
 
-// ===== STACK VIZ =====
-function renderStackViz() {
-    var area = document.getElementById('vizArea');
-    if (!stackState.items.length) {
-        area.innerHTML = '<div class="empty-state"><div class="empty-emoji">&#128230;</div><div class="empty-text">Stack is empty</div><div class="empty-hint">Push some values to get started!</div></div>';
-        return;
-    }
-    var h = '<div class="ds-container">';
-    h += '<div class="ds-pointer">&#11015; TOP</div>';
-    h += '<div class="ds-visual">';
-    for (var i = stackState.items.length - 1; i >= 0; i--) {
-        var item = stackState.items[i];
-        var cls = item.highlight ? ' highlight' : '';
-        h += '<div class="ds-block' + cls + '" style="background:' + item.color + '">';
-        h += '<span class="block-idx">[' + i + ']</span>';
-        h += '<span class="block-emoji">' + item.emoji + '</span> ' + item.val;
-        h += '</div>';
-    }
-    h += '</div>';
-    h += '<div class="ds-pointer" style="border-color:var(--muted);color:var(--muted)">BOTTOM</div>';
-    h += '</div>';
-    area.innerHTML = h;
-}
+function renderSortViz(){var area=document.getElementById('vizArea');var mx=Math.max.apply(null,sortState.array);var bw=Math.max(10,Math.floor((area.clientWidth-80)/sortState.array.length)-3);var h='<div class="sort-wrap">';h+='<div class="sort-narration">'+sortNarration+'</div>';h+='<div class="sort-container">';sortState.array.forEach(function(val,i){var pct=Math.floor((val/mx)*100);var cls=sortState.states[i]||'';var col=cls==='comparing'?'var(--yellow)':cls==='swapping'?'var(--pink-tint)':cls==='sorted'?'var(--teal-tint)':cls==='pivot'?'var(--purple-tint)':cls==='active'?'var(--blue-tint)':COLORS[i%COLORS.length];var animal=getSortAnimal(val,mx);var aSize=getAnimalSize(val,mx);h+='<div class="sort-bar '+cls+'" style="width:'+bw+'px"><div class="bar-val"><span class="bar-emoji" style="font-size:'+aSize+'px">'+animal+'</span> '+val+'</div><div class="bar-fill" style="height:'+pct+'%;background:'+col+'"></div></div>'});h+='</div></div>';area.innerHTML=h}
 
-// ===== QUEUE VIZ =====
-function renderQueueViz() {
-    var area = document.getElementById('vizArea');
-    if (!queueState.items.length) {
-        area.innerHTML = '<div class="empty-state"><div class="empty-emoji">&#128259;</div><div class="empty-text">Queue is empty</div><div class="empty-hint">Enqueue some values to get started!</div></div>';
-        return;
-    }
-    var h = '<div class="ds-container">';
-    h += '<div class="queue-container">';
-    queueState.items.forEach(function(item, i) {
-        var cls = item.highlight ? ' highlight' : '';
-        h += '<div class="ds-block' + cls + '" style="background:' + item.color + ';min-width:70px">';
-        h += '<span class="block-emoji">' + item.emoji + '</span> ' + item.val;
-        h += '</div>';
-        if (i < queueState.items.length - 1) h += '<span style="color:var(--accent);font-size:20px;font-weight:700">&#8594;</span>';
-    });
-    h += '</div>';
-    h += '<div class="queue-arrows">';
-    h += '<div class="queue-arrow"><span>&#11015;</span><span>FRONT</span></div>';
-    h += '<div class="queue-arrow"><span>&#11015;</span><span>REAR</span></div>';
-    h += '</div>';
-    h += '</div>';
-    area.innerHTML = h;
-}
+function renderStackViz(){var area=document.getElementById('vizArea');if(!stackState.items.length){area.innerHTML='<div class="empty-state"><div class="empty-emoji">&#129374;</div><div class="empty-text">No pancakes yet!</div><div class="empty-hint">Type a number and hit "Stack it!" to start piling pancakes!</div></div>';return}var h='<div class="ds-container"><div class="ds-pointer">&#11015; TOP (take from here!)</div><div class="pancake-stack">';if(stackState.items.length>0)h+='<div class="butter"></div>';for(var i=stackState.items.length-1;i>=0;i--){var it=stackState.items[i];var w=58+Math.min(i*4,30);h+='<div class="ds-block pancake'+(it.highlight?' highlight':'')+'" style="width:'+w+'%;margin-bottom:6px"><span class="block-idx">['+i+']</span>'+it.val+'</div>'}h+='<div class="plate"></div><div class="plate-label">&#127869; Plate</div>';h+='</div></div>';area.innerHTML=h}
 
-// ===== LINKED LIST VIZ =====
-function renderLLViz() {
-    var area = document.getElementById('vizArea');
-    if (!llState.nodes.length) {
-        area.innerHTML = '<div class="empty-state"><div class="empty-emoji">&#128279;</div><div class="empty-text">List is empty</div><div class="empty-hint">Insert nodes to build your list!</div></div>';
-        return;
-    }
-    var h = '<div class="ll-container">';
-    llState.nodes.forEach(function(val, i) {
-        var cls = '';
-        if (i === llState.highlightIdx) cls = ' highlight';
-        if (i === llState.foundIdx) cls = ' found';
-        h += '<div class="ll-node">';
-        h += '<div class="ll-node-box' + cls + '" style="background:' + COLORS[i % COLORS.length] + '">';
-        if (i === 0) h += '<span class="node-label">HEAD</span>';
-        if (i === llState.nodes.length - 1 && i > 0) h += '<span class="node-label">TAIL</span>';
-        h += '<span class="node-val">' + val + '</span>';
-        h += '</div>';
-        if (i < llState.nodes.length - 1) h += '<span class="ll-arrow">&#8594;</span>';
-        h += '</div>';
-    });
-    h += '<span class="ll-arrow">&#8594;</span>';
-    h += '<span class="ll-null">NULL</span>';
-    h += '</div>';
-    area.innerHTML = h;
-}
+function renderQueueViz(){var area=document.getElementById('vizArea');if(!queueState.items.length){area.innerHTML='<div class="empty-state"><div class="empty-emoji">&#128054;</div><div class="empty-text">Nobody in line yet!</div><div class="empty-hint">Type a number and hit "Join the line!" \u2014 animals are waiting!</div></div>';return}var h='<div class="ds-container"><div class="queue-container">';queueState.items.forEach(function(it,i){h+='<div class="ds-block queue-animal'+(it.highlight?' highlight':'')+'" style="background:'+it.color+';min-width:70px"><span class="block-emoji" style="font-size:28px">'+it.emoji+'</span><span style="font-size:14px">'+it.val+'</span></div>';if(i<queueState.items.length-1)h+='<span style="color:var(--muted);font:400 20px/1 var(--f-hand)">&#183;&#183;&#183;</span>'});h+='</div><div class="queue-arrows"><div class="queue-arrow">&#127919; Served next!</div><div class="queue-arrow">&#128587; Just joined!</div></div></div>';area.innerHTML=h}
 
-// ===== BST VIZ =====
-function renderBSTViz() {
-    var area = document.getElementById('vizArea');
-    if (!bstState.root) {
-        area.innerHTML = '<div class="empty-state"><div class="empty-emoji">&#127794;</div><div class="empty-text">Tree is empty</div><div class="empty-hint">Insert values to grow your tree!</div></div>';
-        return;
-    }
-    var w = area.clientWidth || 600;
-    var h = area.clientHeight || 400;
-    var canvas = '<canvas class="bst-canvas" id="bstCanvas" width="' + w + '" height="' + h + '"></canvas>';
-    area.innerHTML = canvas;
-    drawBST();
-}
+function renderLLViz(){var area=document.getElementById('vizArea');if(!llState.nodes.length){area.innerHTML='<div class="empty-state"><div class="empty-emoji">&#128642;</div><div class="empty-text">No train yet!</div><div class="empty-hint">Add wagons to build your train!</div></div>';return}var h='<div class="ll-container">';llState.nodes.forEach(function(val,i){var cls='';if(i===llState.highlightIdx)cls=' highlight';if(i===llState.foundIdx)cls=' found';var wagonEmoji=i===0?'&#128642;':'&#128643;';h+='<div class="ll-node"><div class="ll-node-box'+cls+'" style="background:'+COLORS[i%COLORS.length]+'">';if(i===0)h+='<span class="node-label">&#128642; Engine</span>';if(i===llState.nodes.length-1&&i>0)h+='<span class="node-label">&#128643; Caboose</span>';h+='<span style="font-size:22px;line-height:1">'+wagonEmoji+'</span><span class="node-val">'+val+'</span></div>';if(i<llState.nodes.length-1)h+='<span class="ll-arrow">&#128279;</span>';h+='</div>'});h+='<span class="ll-arrow">&#128279;</span><span class="ll-null">&#128721; END</span></div>';area.innerHTML=h}
 
-function drawBST() {
-    var canvas = document.getElementById('bstCanvas');
-    if (!canvas) return;
-    var ctx = canvas.getContext('2d');
-    var w = canvas.width, h = canvas.height;
-    ctx.clearRect(0, 0, w, h);
+function renderBSTViz(){var area=document.getElementById('vizArea');if(!bstState.root){area.innerHTML='<div class="empty-state"><div class="empty-emoji">&#127794;</div><div class="empty-text">No birds in the tree!</div><div class="empty-hint">Add numbers and watch birds land on branches!</div></div>';return}var w=area.clientWidth||600,ht=area.clientHeight||400;area.innerHTML='<canvas class="bst-canvas" id="bstCanvas" width="'+w+'" height="'+ht+'"></canvas>';drawBST()}
 
-    var treeH = bstHeight(bstState.root);
-    var nodeR = Math.max(16, Math.min(24, w / (Math.pow(2, treeH) + 1) / 2));
+function drawBST(){var c=document.getElementById('bstCanvas');if(!c)return;var ctx=c.getContext('2d'),w=c.width,h=c.height,th=bstHeight(bstState.root);var nr=Math.max(16,Math.min(24,w/(Math.pow(2,th)+1)/2));ctx.clearRect(0,0,w,h);function draw(n,x,y,sp){if(!n)return;var cy=y+65;var inkColor=getComputedStyle(document.documentElement).getPropertyValue('--muted').trim();ctx.strokeStyle=inkColor;ctx.lineWidth=2.5;ctx.lineCap='round';if(n.left){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-sp,cy);ctx.stroke();draw(n.left,x-sp,cy,sp/2)}if(n.right){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+sp,cy);ctx.stroke();draw(n.right,x+sp,cy,sp/2)}var hl=bstState.highlightPath.indexOf(n.val)!==-1;var fd=bstState.foundNode&&bstState.foundNode.val===n.val;ctx.beginPath();ctx.arc(x,y,nr,0,2*Math.PI);ctx.fillStyle=fd?'#15803D':hl?'#D7263D':'#0F766E';ctx.fill();ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim();ctx.lineWidth=2.5;ctx.stroke();ctx.fillStyle='#fff';ctx.font='bold '+(nr*.7)+'px Baloo Tamma 2';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n.val,x,y+2);ctx.font=(nr*.9)+'px serif';ctx.fillText(BST_BIRDS[n.val%BST_BIRDS.length],x,y-nr-6)}var ss=Math.min(w/4,100*Math.pow(1.5,th-2));draw(bstState.root,w/2,50+nr,ss)}
 
-    function draw(node, x, y, spread) {
-        if (!node) return;
-        var childY = y + 60;
-        // Draw edges
-        ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--border').trim();
-        ctx.lineWidth = 2;
-        if (node.left) {
-            ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - spread, childY); ctx.stroke();
-            draw(node.left, x - spread, childY, spread / 2);
-        }
-        if (node.right) {
-            ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + spread, childY); ctx.stroke();
-            draw(node.right, x + spread, childY, spread / 2);
-        }
-        // Draw node
-        var isHighlighted = bstState.highlightPath.indexOf(node.val) !== -1;
-        var isFound = bstState.foundNode && bstState.foundNode.val === node.val;
-        ctx.beginPath();
-        ctx.arc(x, y, nodeR, 0, 2 * Math.PI);
-        if (isFound) {
-            ctx.fillStyle = '#34d399';
-            ctx.shadowColor = '#34d399';
-            ctx.shadowBlur = 16;
-        } else if (isHighlighted) {
-            ctx.fillStyle = '#38bdf8';
-            ctx.shadowColor = '#38bdf8';
-            ctx.shadowBlur = 12;
-        } else {
-            ctx.fillStyle = '#818cf8';
-            ctx.shadowBlur = 0;
-        }
-        ctx.fill();
-        ctx.shadowBlur = 0;
-        ctx.fillStyle = '#fff';
-        ctx.font = 'bold ' + (nodeR * 0.7) + 'px Fredoka';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(node.val, x, y);
-    }
+function renderGraphViz(){var area=document.getElementById('vizArea');if(!graphState.nodes.length){area.innerHTML='<div class="empty-state"><div class="empty-emoji">&#127968;</div><div class="empty-text">No neighbourhood yet!</div><div class="empty-hint">Generate a graph to build houses and roads!</div></div>';return}var w=area.clientWidth||600,h=area.clientHeight||400;area.innerHTML='<canvas class="graph-canvas" id="graphCanvas" width="'+w+'" height="'+h+'"></canvas>';drawGraph()}
 
-    var startSpread = Math.min(w / 4, 100 * Math.pow(1.5, treeH - 2));
-    draw(bstState.root, w / 2, 40 + nodeR, startSpread);
-}
+function drawGraph(){var c=document.getElementById('graphCanvas');if(!c)return;var ctx=c.getContext('2d'),w=c.width,h=c.height,sx=w/600,sy=h/400;ctx.clearRect(0,0,w,h);var inkColor=getComputedStyle(document.documentElement).getPropertyValue('--muted').trim();graphState.edges.forEach(function(e){var a=graphState.nodes[e[0]],b=graphState.nodes[e[1]];var bv=graphState.visited.indexOf(e[0])!==-1&&graphState.visited.indexOf(e[1])!==-1;ctx.beginPath();ctx.moveTo(a.x*sx,a.y*sy);ctx.lineTo(b.x*sx,b.y*sy);ctx.strokeStyle=bv?'#0F766E':inkColor;ctx.lineWidth=bv?4:3;ctx.lineCap='round';if(!bv){ctx.setLineDash([8,6])}else{ctx.setLineDash([])}ctx.stroke();ctx.setLineDash([])});graphState.nodes.forEach(function(n){var iv=graphState.visited.indexOf(n.id)!==-1,ic=graphState.current===n.id;var x=n.x*sx,y=n.y*sy;ctx.beginPath();ctx.arc(x,y,24,0,2*Math.PI);ctx.fillStyle=ic?'#D7263D':iv?'#0F766E':'#2563EB';ctx.fill();ctx.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim();ctx.lineWidth=2.5;ctx.stroke();ctx.fillStyle='#fff';ctx.font='bold 13px Baloo Tamma 2';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n.label,x,y+3);ctx.font='20px serif';ctx.fillText(GRAPH_HOUSES[n.id%GRAPH_HOUSES.length],x,y-20)})}
 
-// ===== GRAPH VIZ =====
-function renderGraphViz() {
-    var area = document.getElementById('vizArea');
-    if (!graphState.nodes.length) {
-        area.innerHTML = '<div class="empty-state"><div class="empty-emoji">&#128376;</div><div class="empty-text">No graph yet</div></div>';
-        return;
-    }
-    var w = area.clientWidth || 600;
-    var h = area.clientHeight || 400;
-    area.innerHTML = '<canvas class="graph-canvas" id="graphCanvas" width="' + w + '" height="' + h + '"></canvas>';
-    drawGraph();
-}
-
-function drawGraph() {
-    var canvas = document.getElementById('graphCanvas');
-    if (!canvas) return;
-    var ctx = canvas.getContext('2d');
-    var w = canvas.width, h = canvas.height;
-    ctx.clearRect(0, 0, w, h);
-
-    var scaleX = w / 600, scaleY = h / 400;
-
-    // Draw edges
-    graphState.edges.forEach(function(e) {
-        var a = graphState.nodes[e[0]], b = graphState.nodes[e[1]];
-        var bothVisited = graphState.visited.indexOf(e[0]) !== -1 && graphState.visited.indexOf(e[1]) !== -1;
-        ctx.beginPath();
-        ctx.moveTo(a.x * scaleX, a.y * scaleY);
-        ctx.lineTo(b.x * scaleX, b.y * scaleY);
-        ctx.strokeStyle = bothVisited ? '#34d399' : getComputedStyle(document.documentElement).getPropertyValue('--border').trim();
-        ctx.lineWidth = bothVisited ? 3 : 2;
-        ctx.stroke();
-    });
-
-    // Draw nodes
-    graphState.nodes.forEach(function(n) {
-        var isVisited = graphState.visited.indexOf(n.id) !== -1;
-        var isCurrent = graphState.current === n.id;
-        var x = n.x * scaleX, y = n.y * scaleY;
-
-        ctx.beginPath();
-        ctx.arc(x, y, 22, 0, 2 * Math.PI);
-        if (isCurrent) {
-            ctx.fillStyle = '#fb923c';
-            ctx.shadowColor = '#fb923c';
-            ctx.shadowBlur = 20;
-        } else if (isVisited) {
-            ctx.fillStyle = '#34d399';
-            ctx.shadowColor = '#34d399';
-            ctx.shadowBlur = 12;
-        } else {
-            ctx.fillStyle = '#818cf8';
-            ctx.shadowBlur = 0;
-        }
-        ctx.fill();
-        ctx.shadowBlur = 0;
-
-        ctx.fillStyle = '#fff';
-        ctx.font = 'bold 14px Fredoka';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(n.label, x, y);
-    });
-}
+// ============ ARRAY ACTIONS ============
+function arrResetHighlights(){arrState.highlightIdx=-1;arrState.foundIdx=-1;arrState.removingIdx=-1;arrState.insertingIdx=-1}
+function arrPushEnd(){var i=document.getElementById('arrValInput');var v=parseInt(i.value);if(isNaN(v)){showToast('Type a number first!');return}if(arrState.items.length>=arrState.maxSize){showToast('&#128564; Array is full!');return}arrResetHighlights();arrState.items.push(v);arrState.insertingIdx=arrState.items.length-1;addLog('ADD END',v+' at index '+(arrState.items.length-1));playSound(800,.06);renderSidebar();renderViz();setTimeout(function(){arrResetHighlights();renderViz()},1200)}
+function arrPushStart(){var i=document.getElementById('arrValInput');var v=parseInt(i.value);if(isNaN(v)){showToast('Type a number first!');return}if(arrState.items.length>=arrState.maxSize){showToast('&#128564; Array is full!');return}arrResetHighlights();arrState.items.unshift(v);arrState.insertingIdx=0;addLog('ADD START',v+' at index 0');playSound(800,.06);showToast('Added '+v+' at the start! Everything shifted right.');renderSidebar();renderViz();setTimeout(function(){arrResetHighlights();renderViz()},1200)}
+function arrInsertAt(){var idxEl=document.getElementById('arrIdxInput');var valEl=document.getElementById('arrInsVal');var idx=parseInt(idxEl.value);var v=parseInt(valEl.value);if(isNaN(v)){showToast('Type a value!');return}if(isNaN(idx)||idx<0||idx>arrState.items.length){showToast('Index must be 0 to '+arrState.items.length+'!');return}if(arrState.items.length>=arrState.maxSize){showToast('&#128564; Array is full!');return}arrResetHighlights();arrState.items.splice(idx,0,v);arrState.insertingIdx=idx;addLog('INSERT',v+' at index '+idx);playSound(800,.06);showToast('Inserted '+v+' at index '+idx+'!');renderSidebar();renderViz();setTimeout(function(){arrResetHighlights();renderViz()},1200)}
+function arrRemoveEnd(){if(!arrState.items.length){showToast('&#129300; Nothing to remove!');return}arrResetHighlights();arrState.removingIdx=arrState.items.length-1;renderViz();setTimeout(function(){var v=arrState.items.pop();arrResetHighlights();addLog('REMOVE END',v);playSound(400,.06);showToast('Removed '+v+' from the end!');renderSidebar();renderViz()},500)}
+function arrRemoveStart(){if(!arrState.items.length){showToast('&#129300; Nothing to remove!');return}arrResetHighlights();arrState.removingIdx=0;renderViz();setTimeout(function(){var v=arrState.items.shift();arrResetHighlights();addLog('REMOVE START',v);playSound(400,.06);showToast('Removed '+v+' from the start! Everything shifted left.');renderSidebar();renderViz()},500)}
+function arrSearch(){var i=document.getElementById('arrSearchInput');var v=parseInt(i.value);if(isNaN(v)){showToast('Type a number to find!');return}arrResetHighlights();var idx=0;function step(){if(idx>=arrState.items.length){arrResetHighlights();showToast('&#128533; Not found!');renderViz();return}arrState.highlightIdx=idx;renderViz();if(arrState.items[idx]===v){arrState.foundIdx=idx;arrState.highlightIdx=-1;showToast('&#127881; Found '+v+' at index '+idx+'!');burstConfetti(400,250);renderViz();setTimeout(function(){arrResetHighlights();renderViz()},2000);return}idx++;setTimeout(step,400)}step()}
+function arrAccess(){var i=document.getElementById('arrAccessInput');var idx=parseInt(i.value);if(isNaN(idx)||idx<0||idx>=arrState.items.length){showToast('Index must be 0 to '+(arrState.items.length-1)+'!');return}arrResetHighlights();arrState.highlightIdx=idx;showToast('&#128064; Box ['+idx+'] has value: '+arrState.items[idx]);playSound(700,.06);renderViz();setTimeout(function(){arrResetHighlights();renderViz()},1500)}
+function arrClear(){arrState.items=[];arrResetHighlights();clearLog();renderSidebar();renderViz()}
 
 // ============ ACTIONS ============
-function setSortAlgo(algo) {
-    sortState.algo = algo;
-    generateArray();
-    renderSidebar();
-    renderViz();
-    playSound(600, 0.06);
+function getMascotMsg(){
+    if(sortState.sorted)return 'Great job! &#127881; You sorted all the animals by size using <b>'+SORT_ALGOS[sortState.algo].name+'</b>! Try another method!';
+    if(isPlaying)return 'Watch the animals! &#128064; See how <b>'+SORT_ALGOS[sortState.algo].name+'</b> arranges them from &#128027; tiny to &#128024; big...';
+    return 'Pick a sorting method and hit <b>Sort</b> to arrange animals by size! &#128024;&#128049;&#128027;';
+}
+function getStarRating(){
+    var n=sortState.size;var swaps=sortState.swaps;
+    var best=n*Math.log2(n);// n log n as baseline
+    var ratio=swaps/Math.max(best,1);
+    if(ratio<=1.5)return 5;if(ratio<=3)return 4;if(ratio<=6)return 3;if(ratio<=12)return 2;return 1;
+}
+function getStarMsg(stars){
+    var msgs=['','Keep trying! You\'ll get faster! &#128170;','Not bad! Try a faster method! &#128512;','Good job! That was pretty efficient! &#127775;','Awesome! Very few swaps! &#128293;','PERFECT! Super efficient! You\'re a sorting wizard! &#129497;'];
+    return msgs[stars];
+}
+function showStarRating(){
+    var stars=getStarRating();var starStr='';
+    for(var i=0;i<5;i++)starStr+=(i<stars?'&#11088;':'&#9734;');
+    var el=document.getElementById('starResult');
+    if(el)el.innerHTML='<div class="stars">'+starStr+'</div><div class="star-msg">'+getStarMsg(stars)+'</div>';
 }
 
-function startSort() {
-    generateSortSteps();
-    sortState.comparisons = 0;
-    sortState.swaps = 0;
-    clearLog();
-    togglePlay();
-    showToast('Sorting with ' + SORT_ALGOS[sortState.algo].name + '!');
-}
-
-function pushStack() {
-    var input = document.getElementById('stackInput');
-    var val = parseInt(input.value);
-    if (isNaN(val)) { showToast('Enter a number!'); return; }
-    if (stackState.items.length >= stackState.maxSize) { showToast('Stack overflow!'); return; }
-    stackState.items.push({val:val, color:COLORS[stackState.items.length % COLORS.length], emoji:EMOJIS[stackState.items.length % EMOJIS.length]});
-    addLog('PUSH', val + ' added to top');
-    playSound(800, 0.06);
-    renderSidebar();
-    renderViz();
-}
-
-function popStack() {
-    if (!stackState.items.length) { showToast('Stack underflow!'); return; }
-    var item = stackState.items.pop();
-    addLog('POP', item.val + ' removed from top');
-    playSound(400, 0.06);
-    showToast('Popped: ' + item.val);
-    renderSidebar();
-    renderViz();
-}
-
-function peekStack() {
-    if (!stackState.items.length) { showToast('Stack is empty!'); return; }
-    stackState.items.forEach(function(it) { it.highlight = false; });
-    stackState.items[stackState.items.length-1].highlight = true;
-    showToast('Top: ' + stackState.items[stackState.items.length-1].val);
-    renderViz();
-    setTimeout(function() { stackState.items.forEach(function(it){it.highlight=false}); renderViz(); }, 1500);
-}
-
-function clearStack() {
-    stackState.items = [];
-    clearLog();
-    renderSidebar();
-    renderViz();
-}
-
-function enqueue() {
-    var input = document.getElementById('queueInput');
-    var val = parseInt(input.value);
-    if (isNaN(val)) { showToast('Enter a number!'); return; }
-    if (queueState.items.length >= queueState.maxSize) { showToast('Queue is full!'); return; }
-    queueState.items.push({val:val, color:COLORS[queueState.items.length % COLORS.length], emoji:EMOJIS[queueState.items.length % EMOJIS.length]});
-    addLog('ENQUEUE', val + ' added to rear');
-    playSound(800, 0.06);
-    renderSidebar();
-    renderViz();
-}
-
-function dequeue() {
-    if (!queueState.items.length) { showToast('Queue is empty!'); return; }
-    var item = queueState.items.shift();
-    addLog('DEQUEUE', item.val + ' removed from front');
-    playSound(400, 0.06);
-    showToast('Dequeued: ' + item.val);
-    renderSidebar();
-    renderViz();
-}
-
-function peekQueue() {
-    if (!queueState.items.length) { showToast('Queue is empty!'); return; }
-    queueState.items.forEach(function(it){it.highlight=false});
-    queueState.items[0].highlight = true;
-    showToast('Front: ' + queueState.items[0].val);
-    renderViz();
-    setTimeout(function(){ queueState.items.forEach(function(it){it.highlight=false}); renderViz(); }, 1500);
-}
-
-function clearQueue() {
-    queueState.items = [];
-    clearLog();
-    renderSidebar();
-    renderViz();
-}
-
-function llInsertHead() {
-    var input = document.getElementById('llInput');
-    var val = parseInt(input.value);
-    if (isNaN(val)) { showToast('Enter a number!'); return; }
-    llState.nodes.unshift(val);
-    llState.highlightIdx = 0;
-    addLog('INSERT HEAD', val);
-    playSound(800, 0.06);
-    renderSidebar();
-    renderViz();
-    setTimeout(function(){ llState.highlightIdx = -1; renderViz(); }, 1200);
-}
-
-function llInsertTail() {
-    var input = document.getElementById('llInput');
-    var val = parseInt(input.value);
-    if (isNaN(val)) { showToast('Enter a number!'); return; }
-    llState.nodes.push(val);
-    llState.highlightIdx = llState.nodes.length - 1;
-    addLog('INSERT TAIL', val);
-    playSound(800, 0.06);
-    renderSidebar();
-    renderViz();
-    setTimeout(function(){ llState.highlightIdx = -1; renderViz(); }, 1200);
-}
-
-function llDeleteHead() {
-    if (!llState.nodes.length) { showToast('List is empty!'); return; }
-    var val = llState.nodes.shift();
-    addLog('DELETE HEAD', val);
-    playSound(400, 0.06);
-    showToast('Deleted: ' + val);
-    renderSidebar();
-    renderViz();
-}
-
-function llSearch() {
-    var input = document.getElementById('llInput');
-    var val = parseInt(input.value);
-    if (isNaN(val)) { showToast('Enter a value to search!'); return; }
-    llState.foundIdx = -1;
-    llState.highlightIdx = -1;
-    var i = 0;
-    function step() {
-        if (i >= llState.nodes.length) {
-            llState.highlightIdx = -1;
-            showToast('Not found!');
-            renderViz();
-            return;
-        }
-        llState.highlightIdx = i;
-        renderViz();
-        if (llState.nodes[i] === val) {
-            llState.foundIdx = i;
-            llState.highlightIdx = -1;
-            showToast('Found at index ' + i + '!');
-            burstConfetti(300, 200);
-            renderViz();
-            setTimeout(function(){ llState.foundIdx = -1; renderViz(); }, 2000);
-            return;
-        }
-        i++;
-        setTimeout(step, 400);
-    }
-    step();
-}
-
-function llReverse() {
-    llState.nodes.reverse();
-    addLog('REVERSE', 'List reversed');
-    playSound(700, 0.06);
-    renderViz();
-}
-
-function llClear() {
-    llState.nodes = [];
-    clearLog();
-    renderSidebar();
-    renderViz();
-}
-
-function bstInsertAction() {
-    var input = document.getElementById('bstInput');
-    var val = parseInt(input.value);
-    if (isNaN(val)) { showToast('Enter a number!'); return; }
-    bstState.root = bstInsert(bstState.root, val);
-    addLog('INSERT', val + ' (path: ' + bstState.highlightPath.join(' > ') + ')');
-    playSound(800, 0.06);
-    renderSidebar();
-    renderViz();
-    setTimeout(function(){ bstState.highlightPath = []; renderViz(); }, 1500);
-}
-
-function bstSearchAction() {
-    var input = document.getElementById('bstInput');
-    var val = parseInt(input.value);
-    if (isNaN(val)) { showToast('Enter a value!'); return; }
-    bstSearch(bstState.root, val);
-    if (bstState.foundNode) {
-        showToast('Found ' + val + '!');
-        burstConfetti(400, 200);
-    } else {
-        showToast('Not found!');
-    }
-    addLog('SEARCH', val + ' path: ' + bstState.highlightPath.join(' > ') + (bstState.foundNode ? ' FOUND' : ' NOT FOUND'));
-    renderViz();
-    setTimeout(function(){ bstState.highlightPath = []; bstState.foundNode = null; renderViz(); }, 2000);
-}
-
-function bstDeleteAction() {
-    var input = document.getElementById('bstInput');
-    var val = parseInt(input.value);
-    if (isNaN(val)) { showToast('Enter a value!'); return; }
-    bstState.root = bstDelete(bstState.root, val);
-    addLog('DELETE', val);
-    playSound(400, 0.06);
-    renderSidebar();
-    renderViz();
-}
-
-function bstTraversalAction(type) {
-    var result = bstTraversal(bstState.root, type);
-    showToast(type + ': ' + result.join(', '));
-    addLog(type.toUpperCase(), result.join(', '));
-
-    // Animate traversal
-    bstState.highlightPath = [];
-    var i = 0;
-    function step() {
-        if (i >= result.length) {
-            setTimeout(function(){ bstState.highlightPath = []; renderViz(); }, 1000);
-            return;
-        }
-        bstState.highlightPath.push(result[i]);
-        playSound(400 + i * 40, 0.04);
-        renderViz();
-        i++;
-        setTimeout(step, 300);
-    }
-    step();
-}
-
-function bstRandomTree() {
-    bstState.root = null;
-    bstState.highlightPath = [];
-    bstState.foundNode = null;
-    var count = Math.floor(Math.random()*6) + 5;
-    var used = {};
-    for (var i = 0; i < count; i++) {
-        var v;
-        do { v = Math.floor(Math.random()*99)+1; } while(used[v]);
-        used[v] = true;
-        bstState.root = bstInsert(bstState.root, v);
-    }
-    bstState.highlightPath = [];
-    addLog('RANDOM', count + ' nodes generated');
-    playSound(1000, 0.08);
-    burstConfetti(400, 200);
-    renderSidebar();
-    renderViz();
-}
-
-function bstClear() {
-    bstState.root = null;
-    bstState.highlightPath = [];
-    bstState.foundNode = null;
-    clearLog();
-    renderSidebar();
-    renderViz();
-}
-
-function startGraphTraversal() {
-    generateGraphSteps();
-    graphState.visited = [];
-    graphState.current = -1;
-    clearLog();
-    togglePlay();
-    showToast(graphState.algo.toUpperCase() + ' traversal started!');
-}
+function setSortAlgo(a){sortState.algo=a;generateArray();renderSidebar();renderViz();playSound(600,.06)}
+function startSort(){generateSortSteps();sortState.comparisons=0;sortState.swaps=0;clearLog();triedAlgos[sortState.algo]=true;togglePlay();showToast('Sorting with '+SORT_ALGOS[sortState.algo].name+'!');renderSidebar()}
+function pushStack(){var i=document.getElementById('stackInput');var v=parseInt(i.value);if(isNaN(v)){showToast('Enter a number!');return}if(stackState.items.length>=stackState.maxSize){showToast('&#128564; Stack is full! Take something off first!');return}stackState.items.push({val:v,color:COLORS[stackState.items.length%COLORS.length],emoji:STACK_FOOD[stackState.items.length%STACK_FOOD.length],highlight:false});addLog('PUSH',v);playSound(800,.06);renderSidebar();renderViz()}
+function popStack(){if(!stackState.items.length){showToast('&#129300; Nothing to take off! Stack it first!');return}var it=stackState.items.pop();addLog('POP',it.val);playSound(400,.06);showToast('Popped: '+it.val);renderSidebar();renderViz()}
+function peekStack(){if(!stackState.items.length){showToast('Empty!');return}stackState.items.forEach(function(i){i.highlight=false});stackState.items[stackState.items.length-1].highlight=true;showToast('Top: '+stackState.items[stackState.items.length-1].val);renderViz();setTimeout(function(){stackState.items.forEach(function(i){i.highlight=false});renderViz()},1500)}
+function clearStack(){stackState.items=[];clearLog();renderSidebar();renderViz()}
+function enqueue(){var i=document.getElementById('queueInput');var v=parseInt(i.value);if(isNaN(v)){showToast('Enter a number!');return}if(queueState.items.length>=queueState.maxSize){showToast('&#128564; Line is full! Someone needs to leave first!');return}queueState.items.push({val:v,color:COLORS[queueState.items.length%COLORS.length],emoji:QUEUE_ANIMALS[queueState.items.length%QUEUE_ANIMALS.length],highlight:false});addLog('ENQUEUE',v);playSound(800,.06);renderSidebar();renderViz()}
+function dequeue(){if(!queueState.items.length){showToast('Empty!');return}var it=queueState.items.shift();addLog('DEQUEUE',it.val);playSound(400,.06);showToast('Dequeued: '+it.val);renderSidebar();renderViz()}
+function peekQueue(){if(!queueState.items.length){showToast('Empty!');return}queueState.items.forEach(function(i){i.highlight=false});queueState.items[0].highlight=true;showToast('Front: '+queueState.items[0].val);renderViz();setTimeout(function(){queueState.items.forEach(function(i){i.highlight=false});renderViz()},1500)}
+function clearQueue(){queueState.items=[];clearLog();renderSidebar();renderViz()}
+function llInsertHead(){var i=document.getElementById('llInput');var v=parseInt(i.value);if(isNaN(v)){showToast('Enter a number!');return}llState.nodes.unshift(v);llState.highlightIdx=0;addLog('INSERT HEAD',v);playSound(800,.06);renderSidebar();renderViz();setTimeout(function(){llState.highlightIdx=-1;renderViz()},1200)}
+function llInsertTail(){var i=document.getElementById('llInput');var v=parseInt(i.value);if(isNaN(v)){showToast('Enter a number!');return}llState.nodes.push(v);llState.highlightIdx=llState.nodes.length-1;addLog('INSERT TAIL',v);playSound(800,.06);renderSidebar();renderViz();setTimeout(function(){llState.highlightIdx=-1;renderViz()},1200)}
+function llDeleteHead(){if(!llState.nodes.length){showToast('Empty!');return}var v=llState.nodes.shift();addLog('DELETE HEAD',v);playSound(400,.06);showToast('Deleted: '+v);renderSidebar();renderViz()}
+function llSearch(){var i=document.getElementById('llInput');var v=parseInt(i.value);if(isNaN(v)){showToast('Enter a value!');return}llState.foundIdx=-1;llState.highlightIdx=-1;var idx=0;function step(){if(idx>=llState.nodes.length){llState.highlightIdx=-1;showToast('Not found!');renderViz();return}llState.highlightIdx=idx;renderViz();if(llState.nodes[idx]===v){llState.foundIdx=idx;llState.highlightIdx=-1;showToast('Found at index '+idx+'!');burstConfetti(300,200);renderViz();setTimeout(function(){llState.foundIdx=-1;renderViz()},2000);return}idx++;setTimeout(step,400)}step()}
+function llReverse(){llState.nodes.reverse();addLog('REVERSE','done');playSound(700,.06);renderViz()}
+function llClear(){llState.nodes=[];clearLog();renderSidebar();renderViz()}
+function bstInsertAction(){var i=document.getElementById('bstInput');var v=parseInt(i.value);if(isNaN(v)){showToast('Enter a number!');return}bstState.root=bstInsert(bstState.root,v);addLog('INSERT',v);playSound(800,.06);renderSidebar();renderViz();setTimeout(function(){bstState.highlightPath=[];renderViz()},1500)}
+function bstSearchAction(){var i=document.getElementById('bstInput');var v=parseInt(i.value);if(isNaN(v)){showToast('Enter a value!');return}bstSearch(bstState.root,v);if(bstState.foundNode){showToast('Found '+v+'!');burstConfetti(400,200)}else showToast('Not found!');addLog('SEARCH',v+(bstState.foundNode?' FOUND':' NOT FOUND'));renderViz();setTimeout(function(){bstState.highlightPath=[];bstState.foundNode=null;renderViz()},2000)}
+function bstDeleteAction(){var i=document.getElementById('bstInput');var v=parseInt(i.value);if(isNaN(v)){showToast('Enter a value!');return}bstState.root=bstDel(bstState.root,v);addLog('DELETE',v);playSound(400,.06);renderSidebar();renderViz()}
+function bstTraversalAction(type){var r=bstTraversal(bstState.root,type);showToast(type+': '+r.join(', '));addLog(type.toUpperCase(),r.join(', '));bstState.highlightPath=[];var idx=0;function step(){if(idx>=r.length){setTimeout(function(){bstState.highlightPath=[];renderViz()},1000);return}bstState.highlightPath.push(r[idx]);playSound(400+idx*40,.04);renderViz();idx++;setTimeout(step,300)}step()}
+function bstRandomTree(){bstState.root=null;bstState.highlightPath=[];bstState.foundNode=null;var c=Math.floor(Math.random()*6)+5,u={};for(var i=0;i<c;i++){var v;do{v=Math.floor(Math.random()*99)+1}while(u[v]);u[v]=true;bstState.root=bstInsert(bstState.root,v)}bstState.highlightPath=[];addLog('RANDOM',c+' nodes');playSound(1000,.08);burstConfetti(400,200);renderSidebar();renderViz()}
+function bstClear(){bstState.root=null;bstState.highlightPath=[];bstState.foundNode=null;clearLog();renderSidebar();renderViz()}
+function startGraphTraversal(){generateGraphSteps();graphState.visited=[];graphState.current=-1;clearLog();togglePlay();showToast(graphState.algo.toUpperCase()+' started!')}
 
 // ============ PLAYBACK ============
-function togglePlay() {
-    if (isPlaying) { stopPlay(); return; }
-    isPlaying = true;
-    document.getElementById('playBtn').classList.add('active');
-    document.getElementById('playBtn').innerHTML = '&#9646;&#9646;';
-    runStep();
-}
+function togglePlay(){if(isPlaying){stopPlay();return}isPlaying=true;document.getElementById('playBtn').classList.add('active');document.getElementById('playBtn').innerHTML='&#9646;&#9646;';runStep()}
+function stopPlay(){isPlaying=false;if(animTimer){clearTimeout(animTimer);animTimer=null}var b=document.getElementById('playBtn');if(b){b.classList.remove('active');b.innerHTML='&#9654;'}}
+function runStep(){if(!isPlaying||stepIndex>=stepQueue.length){stopPlay();if(stepIndex>=stepQueue.length&&stepQueue.length>0){if(currentCat==='sorting'){sortState.states=sortState.array.map(function(){return'sorted'});sortState.sorted=true;renderViz();renderSidebar();burstConfetti(window.innerWidth/2,window.innerHeight/2);showToast('Sorted!');setTimeout(showStarRating,300);var tried=Object.keys(triedAlgos).length;if(tried===Object.keys(SORT_ALGOS).length){setTimeout(function(){burstConfetti(window.innerWidth/3,window.innerHeight/3);burstConfetti(window.innerWidth*2/3,window.innerHeight/3);showToast('&#127942; You tried ALL sorting methods! Champion!')},1500)}}else if(currentCat==='graph'){showToast('Traversal complete!');burstConfetti(window.innerWidth/2,window.innerHeight/2)}}return}var s=stepQueue[stepIndex];stepIndex++;if(currentCat==='sorting')applySortStep(s);else if(currentCat==='graph')applyGraphStep(s);animTimer=setTimeout(runStep,Math.max(20,2000-speed*195))}
+function stepOnce(){if(stepIndex>=stepQueue.length)return;var s=stepQueue[stepIndex];stepIndex++;if(currentCat==='sorting')applySortStep(s);else if(currentCat==='graph')applyGraphStep(s)}
+function stepBack(){stepIndex=0;stopPlay();if(currentCat==='sorting'){generateArray();renderSidebar()}else if(currentCat==='graph'){graphState.visited=[];graphState.current=-1}clearLog();renderViz()}
 
-function stopPlay() {
-    isPlaying = false;
-    if (animTimer) { clearTimeout(animTimer); animTimer = null; }
-    var btn = document.getElementById('playBtn');
-    if (btn) { btn.classList.remove('active'); btn.innerHTML = '&#9654;'; }
-}
-
-function runStep() {
-    if (!isPlaying || stepIndex >= stepQueue.length) {
-        stopPlay();
-        if (stepIndex >= stepQueue.length && stepQueue.length > 0) {
-            if (currentCat === 'sorting') {
-                sortState.states = sortState.array.map(function() { return 'sorted'; });
-                renderViz();
-                burstConfetti(window.innerWidth/2, window.innerHeight/2);
-                showToast('Sorted!');
-            } else if (currentCat === 'graph') {
-                showToast('Traversal complete!');
-                burstConfetti(window.innerWidth/2, window.innerHeight/2);
-            }
-        }
-        return;
+function applySortStep(s){
+    sortState.array=s.array.slice();sortState.states=sortState.array.map(function(){return''});
+    var nar=SORT_NARRATIONS[sortState.algo];
+    if(s.type==='compare'){
+        sortState.comparisons++;s.indices.forEach(function(i){sortState.states[i]='comparing'});
+        addLog('<span class="log-compare">COMPARE</span>','['+s.indices.join(',')+']');
+        playSound(300+sortState.array[s.indices[0]]*5,.02);
+        if(nar.compare)sortNarration=nar.compare(s.indices[0],s.indices[1]||s.indices[0],sortState.array);
+    }else if(s.type==='swap'){
+        sortState.swaps++;s.indices.forEach(function(i){sortState.states[i]='swapping'});
+        addLog('<span class="log-swap">SWAP</span>','['+s.indices.join(',')+']');
+        playSound(500,.03);
+        if(nar.swap)sortNarration=nar.swap(s.indices[0],s.indices[1]||s.indices[0],sortState.array);
+    }else if(s.type==='sorted'){
+        sortState.states[s.index]='sorted';
+        if(nar.sorted)sortNarration=nar.sorted(s.index,sortState.array);
+    }else if(s.type==='pivot'){
+        sortState.states[s.index]='pivot';
+        if(nar.pivot)sortNarration=nar.pivot(s.index,sortState.array);
+    }else if(s.type==='active'){
+        sortState.states[s.index]='active';
+        if(nar.active)sortNarration=nar.active(s.index,sortState.array);
+    }else if(s.type==='done'){
+        sortState.states=sortState.array.map(function(){return'sorted'});sortState.sorted=true;
+        if(nar.done)sortNarration=nar.done();
     }
-
-    var step = stepQueue[stepIndex];
-    stepIndex++;
-
-    if (currentCat === 'sorting') applySortStep(step);
-    else if (currentCat === 'graph') applyGraphStep(step);
-
-    var delay = Math.max(30, 600 - speed * 55);
-    animTimer = setTimeout(runStep, delay);
-}
-
-function stepOnce() {
-    if (stepIndex >= stepQueue.length) return;
-    var step = stepQueue[stepIndex];
-    stepIndex++;
-    if (currentCat === 'sorting') applySortStep(step);
-    else if (currentCat === 'graph') applyGraphStep(step);
-}
-
-function stepBack() {
-    stepIndex = 0;
-    stopPlay();
-    if (currentCat === 'sorting') {
-        generateArray();
-        renderSidebar();
-    } else if (currentCat === 'graph') {
-        graphState.visited = [];
-        graphState.current = -1;
-    }
-    clearLog();
+    if(s.type!=='done')for(var i=0;i<stepIndex;i++){if(stepQueue[i].type==='sorted'&&sortState.states[stepQueue[i].index]==='')sortState.states[stepQueue[i].index]='sorted'}
+    var ce=document.getElementById('compCount'),se=document.getElementById('swapCount');
+    if(ce)ce.textContent=sortState.comparisons;if(se)se.textContent=sortState.swaps;
     renderViz();
 }
 
-function applySortStep(step) {
-    sortState.array = step.array.slice();
-    sortState.states = sortState.array.map(function() { return ''; });
-
-    if (step.type === 'compare') {
-        sortState.comparisons++;
-        step.indices.forEach(function(i) { sortState.states[i] = 'comparing'; });
-        addLog('<span class="log-compare">COMPARE</span>', 'indices ' + step.indices.join(', '));
-        playSound(300 + sortState.array[step.indices[0]] * 5, 0.02);
-    } else if (step.type === 'swap') {
-        sortState.swaps++;
-        step.indices.forEach(function(i) { sortState.states[i] = 'swapping'; });
-        addLog('<span class="log-swap">SWAP</span>', 'indices ' + step.indices.join(', '));
-        playSound(500, 0.03);
-    } else if (step.type === 'sorted') {
-        sortState.states[step.index] = 'sorted';
-    } else if (step.type === 'pivot') {
-        sortState.states[step.index] = 'pivot';
-    } else if (step.type === 'active') {
-        sortState.states[step.index] = 'active';
-    } else if (step.type === 'done') {
-        sortState.states = sortState.array.map(function() { return 'sorted'; });
-        sortState.sorted = true;
-    }
-
-    // Keep previously sorted bars
-    if (step.type !== 'done') {
-        for (var i = 0; i < stepIndex; i++) {
-            if (stepQueue[i].type === 'sorted' && sortState.states[stepQueue[i].index] === '') {
-                sortState.states[stepQueue[i].index] = 'sorted';
-            }
-        }
-    }
-
-    var compEl = document.getElementById('compCount');
-    var swapEl = document.getElementById('swapCount');
-    if (compEl) compEl.textContent = sortState.comparisons;
-    if (swapEl) swapEl.textContent = sortState.swaps;
-    renderViz();
-}
-
-function applyGraphStep(step) {
-    if (step.type === 'done') return;
-    graphState.visited = step.visited || [];
-    graphState.current = step.node;
-    var action = step.type === 'process' ? 'PROCESS' : 'VISIT';
-    addLog('<span class="log-action">' + action + '</span>', 'Node ' + step.node);
-    playSound(400 + step.node * 80, 0.04);
-    renderViz();
-}
-
-function updateSpeed() {
-    speed = parseInt(document.getElementById('speedSlider').value);
-    document.getElementById('speedVal').textContent = speed + 'x';
-}
+function applyGraphStep(s){if(s.type==='done')return;graphState.visited=s.visited||[];graphState.current=s.node;addLog('<span class="log-action">'+(s.type==='process'?'PROCESS':'VISIT')+'</span>','Node '+s.node);playSound(400+s.node*80,.04);renderViz()}
+function updateSpeed(){speed=parseInt(document.getElementById('speedSlider').value);document.getElementById('speedVal').textContent=speed+'x'}
 
 // ============ UTILITIES ============
-function playSound(freq, vol) {
-    try {
-        var ctx = new (window.AudioContext || window.webkitAudioContext)();
-        var osc = ctx.createOscillator();
-        var gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.frequency.value = freq;
-        osc.type = 'sine';
-        gain.gain.value = vol || 0.05;
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
-        osc.start(ctx.currentTime);
-        osc.stop(ctx.currentTime + 0.15);
-    } catch(e) {}
-}
+function playSound(f,v){if(!soundOn)return;try{var c=new(window.AudioContext||window.webkitAudioContext)();var o=c.createOscillator();var g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=f;o.type='sine';g.gain.value=v||.05;g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.15);o.start(c.currentTime);o.stop(c.currentTime+.15)}catch(e){}}
+function toggleVolume(){soundOn=!soundOn;document.getElementById('volBtn').innerHTML=soundOn?'&#128266;':'&#128264;';if(soundOn)playSound(800,.06)}
+function showToast(m){var t=document.getElementById('toast');t.innerHTML=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2200)}
+function burstConfetti(x,y){var c=document.createElement('div');c.className='confetti';c.style.left=x+'px';c.style.top=y+'px';document.body.appendChild(c);var cols=['#FFC72C','#D7263D','#0F766E','#2563EB','#DB2777','#7C3AED','#15803D','#B45309'];for(var i=0;i<24;i++){var p=document.createElement('div');p.className='confetti-piece';p.style.background=cols[Math.floor(Math.random()*cols.length)];p.style.left=(Math.random()-.5)*160+'px';p.style.width=(Math.random()*6+4)+'px';p.style.height=(Math.random()*6+4)+'px';p.style.borderRadius=Math.random()>.5?'50%':'2px';p.style.animationDuration=(Math.random()*1+.8)+'s';p.style.animationDelay=(Math.random()*.3)+'s';c.appendChild(p)}setTimeout(function(){c.remove()},2500)}
+function toggleTheme(){var c=document.documentElement.getAttribute('data-theme');var n=c==='dark'?'':'dark';document.documentElement.setAttribute('data-theme',n);document.getElementById('themeBtn').innerHTML=n==='dark'?'&#9728;':'&#9790;';playSound(n==='dark'?500:900,.06);renderViz()}
+function addLog(a,d){var b=document.getElementById('logBody');var e=document.createElement('div');e.className='log-entry';e.innerHTML='<span class="log-step">['+stepIndex+']</span> <span class="log-action">'+a+'</span> '+d;b.insertBefore(e,b.firstChild);if(b.children.length>50)b.removeChild(b.lastChild)}
+function clearLog(){document.getElementById('logBody').innerHTML=''}
 
-function showToast(msg) {
-    var t = document.getElementById('toast');
-    t.innerHTML = msg; t.classList.add('show');
-    setTimeout(function() { t.classList.remove('show'); }, 2200);
-}
-
-function burstConfetti(x, y) {
-    var container = document.createElement('div');
-    container.className = 'confetti';
-    container.style.left = x + 'px';
-    container.style.top = y + 'px';
-    document.body.appendChild(container);
-    var colors = ['#38bdf8','#818cf8','#34d399','#fb923c','#f472b6','#fbbf24','#e879f9','#f87171'];
-    for (var i = 0; i < 24; i++) {
-        var piece = document.createElement('div');
-        piece.className = 'confetti-piece';
-        piece.style.background = colors[Math.floor(Math.random()*colors.length)];
-        piece.style.left = (Math.random()-0.5)*160 + 'px';
-        piece.style.width = (Math.random()*6+4) + 'px';
-        piece.style.height = (Math.random()*6+4) + 'px';
-        piece.style.borderRadius = Math.random()>0.5 ? '50%' : '2px';
-        piece.style.animationDuration = (Math.random()*1+0.8) + 's';
-        piece.style.animationDelay = (Math.random()*0.3) + 's';
-        container.appendChild(piece);
-    }
-    setTimeout(function() { container.remove(); }, 2500);
-}
-
-function toggleTheme() {
-    var c = document.documentElement.getAttribute('data-theme');
-    var n = c === 'light' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', n);
-    document.getElementById('themeBtn').innerHTML = n === 'light' ? '&#9728;&#65039;' : '&#127769;';
-    playSound(n === 'light' ? 900 : 500, 0.06);
-    renderViz(); // re-render canvas-based vizs for theme colors
-}
-
-function addLog(action, detail) {
-    var body = document.getElementById('logBody');
-    var entry = document.createElement('div');
-    entry.className = 'log-entry';
-    entry.innerHTML = '<span class="log-step">[' + stepIndex + ']</span> <span class="log-action">' + action + '</span> ' + detail;
-    body.insertBefore(entry, body.firstChild);
-    if (body.children.length > 50) body.removeChild(body.lastChild);
-}
-
-function clearLog() {
-    document.getElementById('logBody').innerHTML = '';
-}
-
-// ============ INIT ============
-generateArray();
-generateGraph();
-renderCatTabs();
-renderSidebar();
-renderViz();
-updatePlaybackVisibility();
+// INIT
+generateArray();generateGraph();renderCatTabs();renderSidebar();renderViz();updatePlaybackVisibility();
 </script>
 </body>
 </html>
